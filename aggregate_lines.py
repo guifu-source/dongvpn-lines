@@ -1,215 +1,752 @@
-import urllib.request, json, base64, socket, concurrent.futures, time
-from urllib.parse import unquote, parse_qs, urlparse
+import base64
+import collections
+import concurrent.futures
+import hashlib
+import ipaddress
+import json
+import os
+import re
+import socket
+import ssl
+import sys
+import time
+import urllib.request
+from urllib.parse import parse_qs, unquote
 
-UA={"User-Agent":"sing-box"}
-def fetch(u):
-    req=urllib.request.Request(u,headers=UA)
-    return urllib.request.urlopen(req,timeout=25).read().decode("utf-8","ignore")
+BASE = os.path.dirname(os.path.abspath(__file__))
+TCP_TARGET = 150
+UDP_TARGET = 30
+UDP_TYPES = {"hysteria2", "hysteria", "tuic"}
+ALLOWED_TYPES = UDP_TYPES | {"shadowsocks", "vless", "vmess", "trojan", "anytls"}
+SS_METHODS = {
+    "aes-128-gcm", "aes-192-gcm", "aes-256-gcm",
+    "chacha20-poly1305", "chacha20-ietf-poly1305",
+    "xchacha20-poly1305", "xchacha20-ietf-poly1305",
+    "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm",
+    "2022-blake3-chacha20-poly1305",
+}
+REGION_RULES = [
+    ("日本", ["日本", "东京", "大阪", "🇯🇵", "japan", "tokyo", "osaka"]),
+    ("新加坡", ["新加坡", "🇸🇬", "singapore"]),
+    ("香港", ["香港", "🇭🇰", "hong kong", "hongkong"]),
+    ("台湾", ["台湾", "台北", "🇹🇼", "taiwan", "taipei"]),
+    ("韩国", ["韩国", "首尔", "🇰🇷", "korea", "seoul"]),
+    ("德国", ["德国", "法兰克福", "🇩🇪", "germany", "frankfurt"]),
+    ("美国", ["美国", "洛杉矶", "纽约", "芝加哥", "西雅图", "圣何塞", "达拉斯", "🇺🇸",
+              "united states", "los angeles", "new york", "chicago", "seattle", "san jose", "dallas"]),
+    ("荷兰", ["荷兰", "阿姆斯特丹", "🇳🇱", "netherlands", "amsterdam"]),
+    ("英国", ["英国", "伦敦", "🇬🇧", "united kingdom", "london", "england"]),
+    ("法国", ["法国", "巴黎", "🇫🇷", "france", "paris"]),
+    ("加拿大", ["加拿大", "多伦多", "温哥华", "🇨🇦", "canada", "toronto", "vancouver"]),
+    ("澳大利亚", ["澳大利亚", "澳洲", "悉尼", "🇦🇺", "australia", "sydney"]),
+    ("俄罗斯", ["俄罗斯", "莫斯科", "🇷🇺", "russia", "moscow"]),
+    ("印度", ["印度", "孟买", "🇮🇳", "india", "mumbai"]),
+    ("越南", ["越南", "🇻🇳", "vietnam"]),
+    ("泰国", ["泰国", "曼谷", "🇹🇭", "thailand", "bangkok"]),
+    ("马来西亚", ["马来西亚", "吉隆坡", "🇲🇾", "malaysia", "kuala lumpur"]),
+    ("菲律宾", ["菲律宾", "马尼拉", "🇵🇭", "philippines", "manila"]),
+    ("印度尼西亚", ["印度尼西亚", "印尼", "雅加达", "🇮🇩", "indonesia", "jakarta"]),
+    ("瑞士", ["瑞士", "苏黎世", "🇨🇭", "switzerland", "zurich"]),
+    ("瑞典", ["瑞典", "斯德哥尔摩", "🇸🇪", "sweden", "stockholm"]),
+    ("芬兰", ["芬兰", "赫尔辛基", "🇫🇮", "finland", "helsinki"]),
+    ("波兰", ["波兰", "华沙", "🇵🇱", "poland", "warsaw"]),
+    ("西班牙", ["西班牙", "马德里", "🇪🇸", "spain", "madrid"]),
+    ("意大利", ["意大利", "米兰", "🇮🇹", "italy", "milan"]),
+    ("土耳其", ["土耳其", "伊斯坦布尔", "🇹🇷", "turkey", "istanbul"]),
+    ("巴西", ["巴西", "圣保罗", "🇧🇷", "brazil", "sao paulo"]),
+]
+REGION_CODES = {
+    "JP": "日本", "SG": "新加坡", "HK": "香港", "TW": "台湾", "KR": "韩国",
+    "DE": "德国", "US": "美国", "NL": "荷兰", "GB": "英国", "UK": "英国",
+    "FR": "法国", "CA": "加拿大", "AU": "澳大利亚", "RU": "俄罗斯",
+    "IN": "印度", "VN": "越南", "TH": "泰国", "MY": "马来西亚",
+    "PH": "菲律宾", "ID": "印度尼西亚", "CH": "瑞士", "SE": "瑞典",
+    "FI": "芬兰", "PL": "波兰", "ES": "西班牙", "IT": "意大利",
+    "TR": "土耳其", "BR": "巴西",
+}
+NEAR_REGIONS = {"日本", "新加坡", "香港", "台湾", "韩国"}
+REGION_CAPS = {
+    "日本": 45, "新加坡": 25, "香港": 20, "台湾": 15, "韩国": 15,
+    "美国": 35, "德国": 30, "荷兰": 20, "英国": 15, "法国": 15,
+    "加拿大": 15, "澳大利亚": 10, "未知": 15,
+}
+REGION_SCORE = {"日本": 10, "新加坡": 10, "香港": 10, "台湾": 9, "韩国": 9,
+                "美国": 6, "荷兰": 6, "英国": 6, "法国": 6, "加拿大": 6,
+                "澳大利亚": 6, "德国": 4, "未知": 2}
+
+
+def fetch(url):
+    last = None
+    for ua in ("sing-box", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": ua})
+            return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        except Exception as e:
+            last = e
+            time.sleep(2)
+    raise last
+
 
 def b64(s):
-    s=s.strip().replace("-","+").replace("_","/")
-    s+="="*(-len(s)%4)
-    return base64.b64decode(s).decode("utf-8","ignore")
+    s = s.strip().replace("-", "+").replace("_", "/")
+    s += "=" * (-len(s) % 4)
+    return base64.b64decode(s).decode("utf-8", "ignore")
 
-nodes=[]
-# 1) sing-box json source
-try:
-    j=json.loads(fetch("https://leidahub.top/sing-box.json"))
-    skip={"selector","urltest","direct","block","dns"}
-    for o in j.get("outbounds",[]):
-        if o.get("type") not in skip and o.get("server"):
-            nodes.append(o)
-    print("leidahub sing-box",len(nodes))
-except Exception as e: print("leidahub ERR",e)
 
-# 2) v2ray txt sources, parse common links
+def region_of(tag):
+    t = str(tag or "")
+    low = t.lower()
+    for name, keys in REGION_RULES:
+        for k in keys:
+            if k.lower() in low:
+                return name
+    for code in re.findall(r"(?<![A-Za-z])([A-Z]{2})(?![A-Za-z])", t):
+        if code in REGION_CODES:
+            return REGION_CODES[code]
+    return "未知"
+
+
+def has_tls(node):
+    tls = node.get("tls") or {}
+    return bool(tls.get("enabled"))
+
+
+def has_reality(node):
+    tls = node.get("tls") or {}
+    return bool((tls.get("reality") or {}).get("enabled"))
+
+
+def protocol_score(node):
+    ty = node.get("type")
+    if ty == "vless":
+        if has_reality(node):
+            return 20
+        return 18 if has_tls(node) else 8
+    if ty == "trojan":
+        return 16
+    if ty == "anytls":
+        return 15
+    if ty == "hysteria2":
+        return 14
+    if ty == "tuic":
+        return 12
+    if ty == "hysteria":
+        return 10
+    if ty == "shadowsocks":
+        return 10
+    if ty == "vmess":
+        return 6 if has_tls(node) else 2
+    return 5
+
+
+def normalize(node, source):
+    n = {k: v for k, v in node.items() if not k.startswith("_")}
+    n["_source"] = source
+    n["_region"] = region_of(n.get("tag"))
+    try:
+        n["server_port"] = int(n.get("server_port"))
+    except Exception:
+        return None
+    n["server"] = str(n.get("server") or "").strip().strip("[]")
+    if has_reality(n):
+        n.pop("transport", None)
+    elif (n.get("transport") or {}).get("type") in ("ws", "grpc", "httpupgrade"):
+        n.pop("flow", None)
+    return n
+
+
+def acceptable(node):
+    ty = node.get("type")
+    if ty not in ALLOWED_TYPES:
+        return False
+    server = node.get("server") or ""
+    port = node.get("server_port") or 0
+    if not server or not (1 <= port <= 65535):
+        return False
+    low = server.lower()
+    if low in ("localhost",) or low.endswith(".local") or low.endswith(".lan"):
+        return False
+    try:
+        ip = ipaddress.ip_address(server)
+        if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved
+                or ip.is_multicast or ip.is_unspecified):
+            return False
+    except ValueError:
+        if "." not in server:
+            return False
+    if ty == "shadowsocks":
+        if str(node.get("method") or "").lower() not in SS_METHODS:
+            return False
+        if not node.get("password"):
+            return False
+    elif ty in ("vless", "vmess"):
+        if not node.get("uuid"):
+            return False
+        if has_reality(node) and not ((node.get("tls") or {}).get("reality") or {}).get("public_key"):
+            return False
+        if ty == "vmess" and str(node.get("security") or "auto").lower() in ("none", "zero"):
+            return False
+    elif ty == "tuic":
+        if not node.get("uuid"):
+            return False
+    elif ty == "hysteria":
+        if not (node.get("auth_str") or node.get("password")):
+            return False
+    else:
+        if not node.get("password"):
+            return False
+    return True
+
+
 def parse_link(link):
     try:
-        scheme=link.split("://")[0].lower(); rest=link.split("://",1)[1]
-        name=unquote(rest.split("#",1)[1]) if "#" in rest else scheme
-        main=rest.split("#")[0].split("?")[0]
-        q={k:v[0] for k,v in parse_qs(rest.split("?",1)[1].split("#")[0]).items()} if "?" in rest else {}
+        scheme = link.split("://")[0].lower()
+        rest = link.split("://", 1)[1]
+        name = unquote(rest.split("#", 1)[1]) if "#" in rest else scheme
+        main = rest.split("#")[0].split("?")[0]
+        q = {}
+        if "?" in rest:
+            q = {k: v[0] for k, v in parse_qs(rest.split("?", 1)[1].split("#")[0]).items()}
+
         def hp(s):
-            s=s.rsplit("@",1)[-1]
-            return s.rsplit(":",1)[0].strip("[]"), int(s.rsplit(":",1)[1])
-        def tls(host,force=False):
-            sec=q.get("security")
-            if not force and sec not in ("tls","reality"): return None
-            t={"enabled":True,"server_name":q.get("sni") or q.get("servername") or q.get("peer") or host}
-            if q.get("insecure")=="1" or q.get("allowInsecure")=="1": t["insecure"]=True
-            fp=q.get("fp") or q.get("fingerprint")
-            if fp or sec=="reality":
-                ok={"chrome","firefox","edge","safari","360","qq","ios","android","random","randomized"}
-                t["utls"]={"enabled":True,"fingerprint":fp if fp in ok else "chrome"}
-            if sec=="reality":
-                t["reality"]={"enabled":True,"public_key":q.get("pbk",""),"short_id":q.get("sid","")}
+            s = s.rsplit("@", 1)[-1]
+            return s.rsplit(":", 1)[0].strip("[]"), int(s.rsplit(":", 1)[1])
+
+        def tls(host, force=False):
+            sec = q.get("security")
+            if not force and sec not in ("tls", "reality"):
+                return None
+            t = {"enabled": True,
+                 "server_name": q.get("sni") or q.get("servername") or q.get("peer") or host}
+            if q.get("insecure") == "1" or q.get("allowInsecure") == "1":
+                t["insecure"] = True
+            fp = q.get("fp") or q.get("fingerprint")
+            if fp or sec == "reality":
+                ok = {"chrome", "firefox", "edge", "safari", "360", "qq",
+                      "ios", "android", "random", "randomized"}
+                t["utls"] = {"enabled": True, "fingerprint": fp if fp in ok else "chrome"}
+            if sec == "reality":
+                t["reality"] = {"enabled": True, "public_key": q.get("pbk", ""),
+                                "short_id": q.get("sid", "")}
+            if q.get("alpn"):
+                t["alpn"] = q["alpn"].split(",")
             return t
+
         def transport(o):
-            ty=q.get("type") or q.get("net")
-            if ty=="ws": o["transport"]={"type":"ws","path":q.get("path","/"),"headers":{"Host":q.get("host") or q.get("sni") or ""}}
-            elif ty=="grpc": o["transport"]={"type":"grpc","service_name":q.get("serviceName") or q.get("path") or ""}
-            elif ty=="httpupgrade": o["transport"]={"type":"httpupgrade","path":q.get("path","/"),"host":q.get("host","")}
-        if scheme=="ss":
-            dec=main if "@" in main else b64(main)
-            host,port=hp(dec); cred=dec.rsplit("@",1)[0]
-            mp=cred if ":" in cred else b64(cred)
-            return {"type":"shadowsocks","tag":name,"server":host,"server_port":port,"method":mp.split(":")[0],"password":mp.split(":",1)[1]}
-        if scheme in ("trojan","vless"):
-            host,port=hp(main); cred=unquote(main.rsplit("@",1)[0])
-            o={"type":scheme,"tag":name,"server":host,"server_port":port}
-            o["password" if scheme=="trojan" else "uuid"]=cred
-            t=tls(host,scheme=="trojan")
-            if t: o["tls"]=t
-            if q.get("flow"): o["flow"]=q["flow"]
-            transport(o); return o
-        if scheme in ("hysteria2","hy2"):
-            host,port=hp(main)
-            o={"type":"hysteria2","tag":name,"server":host,"server_port":port,"password":main.rsplit("@",1)[0]}
-            t=tls(host,True)
-            if t: o["tls"]=t
-            if q.get("obfs"): o["obfs"]={"type":q["obfs"],"password":q.get("obfs-password","")}
+            ty = q.get("type") or q.get("net")
+            if ty == "ws":
+                o["transport"] = {"type": "ws", "path": q.get("path", "/"),
+                                  "headers": {"Host": q.get("host") or q.get("sni") or ""}}
+            elif ty == "grpc":
+                o["transport"] = {"type": "grpc",
+                                  "service_name": q.get("serviceName") or q.get("path") or ""}
+            elif ty == "httpupgrade":
+                o["transport"] = {"type": "httpupgrade", "path": q.get("path", "/"),
+                                  "host": q.get("host", "")}
+
+        if scheme == "ss":
+            dec = main if "@" in main else b64(main)
+            host, port = hp(dec)
+            cred = dec.rsplit("@", 1)[0]
+            mp = cred if ":" in cred else b64(cred)
+            return {"type": "shadowsocks", "tag": name, "server": host, "server_port": port,
+                    "method": mp.split(":")[0], "password": mp.split(":", 1)[1]}
+        if scheme in ("trojan", "vless"):
+            host, port = hp(main)
+            cred = unquote(main.rsplit("@", 1)[0])
+            o = {"type": scheme, "tag": name, "server": host, "server_port": port}
+            o["password" if scheme == "trojan" else "uuid"] = cred
+            t = tls(host, scheme == "trojan")
+            if t:
+                o["tls"] = t
+            if q.get("flow"):
+                o["flow"] = q["flow"]
+            transport(o)
             return o
-        if scheme=="tuic":
-            host,port=hp(main); cred=main.rsplit("@",1)[0]
-            o={"type":"tuic","tag":name,"server":host,"server_port":port,"uuid":cred.split(":")[0],
-               "password":cred.split(":",1)[1] if ":" in cred else "","congestion_control":"bbr","udp_relay_mode":"native"}
-            t=tls(host,True) or {"enabled":True}; t.setdefault("alpn",["h3"]); o["tls"]=t; return o
-        if scheme=="anytls":
-            host,port=hp(main)
-            o={"type":"anytls","tag":name,"server":host,"server_port":port,"password":main.rsplit("@",1)[0]}
-            t=tls(host,True)
-            if t: o["tls"]=t
+        if scheme in ("hysteria2", "hy2"):
+            host, port = hp(main)
+            o = {"type": "hysteria2", "tag": name, "server": host, "server_port": port,
+                 "password": unquote(main.rsplit("@", 1)[0])}
+            t = tls(host, True)
+            if t:
+                o["tls"] = t
+            if q.get("obfs"):
+                o["obfs"] = {"type": q["obfs"], "password": q.get("obfs-password", "")}
             return o
-        if scheme=="vmess":
-            jj=json.loads(b64(main)); host=jj["add"]
-            o={"type":"vmess","tag":jj.get("ps",name),"server":host,"server_port":int(jj["port"]),
-               "uuid":jj["id"],"security":jj.get("scy") or "auto","alter_id":int(jj.get("aid") or 0)}
-            if jj.get("tls")=="tls":
-                o["tls"]={"enabled":True,"server_name":jj.get("sni") or host}
-            net=jj.get("net")
-            if net=="ws": o["transport"]={"type":"ws","path":jj.get("path","/"),"headers":{"Host":jj.get("host","")}}
-            elif net=="grpc": o["transport"]={"type":"grpc","service_name":jj.get("path","")}
+        if scheme == "tuic":
+            host, port = hp(main)
+            cred = main.rsplit("@", 1)[0]
+            o = {"type": "tuic", "tag": name, "server": host, "server_port": port,
+                 "uuid": cred.split(":")[0],
+                 "password": cred.split(":", 1)[1] if ":" in cred else "",
+                 "congestion_control": "bbr", "udp_relay_mode": "native"}
+            t = tls(host, True) or {"enabled": True}
+            t.setdefault("alpn", ["h3"])
+            o["tls"] = t
+            return o
+        if scheme == "anytls":
+            host, port = hp(main)
+            o = {"type": "anytls", "tag": name, "server": host, "server_port": port,
+                 "password": unquote(main.rsplit("@", 1)[0])}
+            t = tls(host, True)
+            if t:
+                o["tls"] = t
+            return o
+        if scheme == "vmess":
+            jj = json.loads(b64(main))
+            host = jj["add"]
+            o = {"type": "vmess", "tag": jj.get("ps", name), "server": host,
+                 "server_port": int(jj["port"]), "uuid": jj["id"],
+                 "security": jj.get("scy") or "auto",
+                 "alter_id": int(jj.get("aid") or 0)}
+            if jj.get("tls") == "tls":
+                o["tls"] = {"enabled": True, "server_name": jj.get("sni") or host}
+            net = jj.get("net")
+            if net == "ws":
+                o["transport"] = {"type": "ws", "path": jj.get("path", "/"),
+                                  "headers": {"Host": jj.get("host", "")}}
+            elif net == "grpc":
+                o["transport"] = {"type": "grpc", "service_name": jj.get("path", "")}
             return o
     except Exception:
         return None
     return None
 
-for name,url in [
- ("ripaojiedian","https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub"),
- ("ermaozi","https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"),
- ("free-nodes","https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub"),
- ("peasoft","https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt"),
-]:
+
+def parse_flow(text, i=0):
+    while i < len(text) and text[i] in " \t":
+        i += 1
+    if i >= len(text):
+        return None, i
+    c = text[i]
+    if c == "{":
+        out = {}
+        i += 1
+        while i < len(text):
+            while i < len(text) and text[i] in " \t,":
+                i += 1
+            if i < len(text) and text[i] == "}":
+                return out, i + 1
+            m = re.match(r"([^:,{}]+):", text[i:])
+            if not m:
+                return out, i
+            key = m.group(1).strip().strip("\"'")
+            i += m.end()
+            val, i = parse_flow(text, i)
+            out[key] = val
+    if c == "[":
+        out = []
+        i += 1
+        while i < len(text):
+            while i < len(text) and text[i] in " \t,":
+                i += 1
+            if i < len(text) and text[i] == "]":
+                return out, i + 1
+            val, i = parse_flow(text, i)
+            out.append(val)
+    if c in "\"'":
+        j = i + 1
+        buf = []
+        while j < len(text) and text[j] != c:
+            if text[j] == "\\" and j + 1 < len(text):
+                j += 1
+            buf.append(text[j])
+            j += 1
+        return "".join(buf), j + 1
+    j = i
+    while j < len(text) and text[j] not in ",}]":
+        j += 1
+    raw = text[i:j].strip()
+    if raw.lower() in ("true", "false"):
+        return raw.lower() == "true", j
+    if raw.lower() in ("null", "~", ""):
+        return None, j
     try:
-        text=fetch(url).strip()
+        return int(raw), j
+    except ValueError:
+        return raw, j
+
+
+def clash_to_node(p):
+    ty = str(p.get("type") or "").lower()
+    name = str(p.get("name") or ty)
+    server = str(p.get("server") or "")
+    port = p.get("port")
+    sni = p.get("servername") or p.get("sni") or server
+    fp = p.get("client-fingerprint") or p.get("fingerprint")
+
+    def mk_tls(force=False):
+        if not force and not p.get("tls"):
+            return None
+        t = {"enabled": True, "server_name": sni}
+        if p.get("skip-cert-verify"):
+            t["insecure"] = True
+        ok = {"chrome", "firefox", "edge", "safari", "360", "qq",
+              "ios", "android", "random", "randomized"}
+        reality = p.get("reality-opts") or {}
+        if fp or reality:
+            t["utls"] = {"enabled": True, "fingerprint": fp if fp in ok else "chrome"}
+        if reality:
+            t["reality"] = {"enabled": True,
+                            "public_key": reality.get("public-key", ""),
+                            "short_id": str(reality.get("short-id", "") or "")}
+        if isinstance(p.get("alpn"), list) and p["alpn"]:
+            t["alpn"] = [str(a) for a in p["alpn"]]
+        return t
+
+    def mk_transport(o):
+        net = str(p.get("network") or "tcp").lower()
+        if net == "ws":
+            ws = p.get("ws-opts") or {}
+            headers = ws.get("headers") or {}
+            if ws.get("v2ray-http-upgrade"):
+                o["transport"] = {"type": "httpupgrade", "path": ws.get("path", "/"),
+                                  "host": headers.get("Host", "")}
+            else:
+                o["transport"] = {"type": "ws", "path": ws.get("path", "/"),
+                                  "headers": {"Host": headers.get("Host", "")}}
+        elif net == "grpc":
+            grpc = p.get("grpc-opts") or {}
+            o["transport"] = {"type": "grpc",
+                              "service_name": grpc.get("grpc-service-name", "")}
+
+    base = {"tag": name, "server": server, "server_port": port}
+    if ty in ("ss", "shadowsocks"):
+        return dict(base, type="shadowsocks", method=p.get("cipher"),
+                    password=str(p.get("password") or ""))
+    if ty in ("vless", "vmess"):
+        o = dict(base, type=ty, uuid=str(p.get("uuid") or ""))
+        if ty == "vmess":
+            o["security"] = p.get("cipher") or "auto"
+            o["alter_id"] = int(p.get("alterId") or 0)
+        t = mk_tls()
+        if t:
+            o["tls"] = t
+        if p.get("flow"):
+            o["flow"] = p["flow"]
+        mk_transport(o)
+        return o
+    if ty == "trojan":
+        o = dict(base, type="trojan", password=str(p.get("password") or ""))
+        o["tls"] = mk_tls(True)
+        mk_transport(o)
+        return o
+    if ty in ("hysteria2", "hy2"):
+        o = dict(base, type="hysteria2", password=str(p.get("password") or ""))
+        o["tls"] = mk_tls(True)
+        if p.get("obfs"):
+            o["obfs"] = {"type": p["obfs"], "password": p.get("obfs-password", "")}
+        return o
+    if ty == "hysteria":
+        o = dict(base, type="hysteria", auth_str=str(p.get("auth-str") or p.get("password") or ""))
+        o["tls"] = mk_tls(True)
+        return o
+    if ty == "tuic":
+        o = dict(base, type="tuic", uuid=str(p.get("uuid") or ""),
+                 password=str(p.get("password") or ""),
+                 congestion_control="bbr", udp_relay_mode="native")
+        t = mk_tls(True)
+        t.setdefault("alpn", ["h3"])
+        o["tls"] = t
+        return o
+    if ty == "anytls":
+        o = dict(base, type="anytls", password=str(p.get("password") or ""))
+        o["tls"] = mk_tls(True)
+        return o
+    return None
+
+
+def parse_clash(text):
+    lines = text.splitlines()
+    start = None
+    for i, line in enumerate(lines):
+        if line.startswith("proxies:"):
+            start = i
+            break
+    if start is None:
+        return []
+    out = []
+    for line in lines[start + 1:]:
+        if line and not line[0].isspace() and not line.startswith("-"):
+            break
+        s = line.strip()
+        if s.startswith("- {"):
+            try:
+                p, _ = parse_flow(s[2:])
+                node = clash_to_node(p) if isinstance(p, dict) else None
+                if node:
+                    out.append(node)
+            except Exception:
+                continue
+    return out
+
+
+def load_sources():
+    per_source = {}
+    all_nodes = []
+
+    def add(source, raw_nodes):
+        kept = []
+        for raw in raw_nodes:
+            if not raw:
+                continue
+            n = normalize(raw, source)
+            if n and acceptable(n):
+                kept.append(n)
+        per_source[source] = {"fetched": len(raw_nodes), "kept": len(kept)}
+        print(source, "fetched", len(raw_nodes), "kept", len(kept), flush=True)
+        all_nodes.extend(kept)
+
+    try:
+        j = json.loads(fetch("https://leidahub.top/sing-box.json"))
+        skip = {"selector", "urltest", "direct", "block", "dns"}
+        add("leidahub", [o for o in j.get("outbounds", [])
+                         if o.get("type") not in skip and o.get("server")])
+    except Exception as e:
+        per_source["leidahub"] = {"fetched": 0, "kept": 0, "error": str(e)[:120]}
+        print("leidahub ERR", e, flush=True)
+
+    try:
+        add("ripaojiedian",
+            parse_clash(fetch("https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash")))
+    except Exception as e:
+        per_source["ripaojiedian"] = {"fetched": 0, "kept": 0, "error": str(e)[:120]}
+        print("ripaojiedian ERR", e, flush=True)
+
+    for name, url in [
+        ("ermaozi", "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt"),
+        ("free-nodes", "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub"),
+        ("peasoft", "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt"),
+    ]:
         try:
-            dec=b64("".join(text.split()))
-            if "://" in dec: text=dec
-        except Exception: pass
-        got=[parse_link(l.strip()) for l in text.splitlines() if "://" in l]
-        got=[g for g in got if g]
-        print(name,len(got)); nodes+=got
-    except Exception as e: print(name,"ERR",e)
+            text = fetch(url).strip()
+            try:
+                dec = b64("".join(text.split()))
+                if "://" in dec:
+                    text = dec
+            except Exception:
+                pass
+            add(name, [parse_link(l.strip()) for l in text.splitlines() if "://" in l])
+        except Exception as e:
+            per_source[name] = {"fetched": 0, "kept": 0, "error": str(e)[:120]}
+            print(name, "ERR", e, flush=True)
+    return all_nodes, per_source
 
-# dedupe
-seen=set(); uniq=[]
-for n in nodes:
-    cred=str(n.get("password",""))+str(n.get("uuid",""))+str(n.get("auth_str",""))
-    key=(n.get("type"),n.get("server"),n.get("server_port"),hash(cred))
-    if key in seen: continue
-    seen.add(key); uniq.append(n)
-print("deduped",len(uniq))
 
-# deep_lines filters: loopback/private fake nodes, weak SS ciphers
-import ipaddress, sys
-def bad(n):
-    srv=str(n.get("server",""))
+def dedupe(nodes):
+    seen = {}
+    for n in nodes:
+        cred = str(n.get("password", "")) + "|" + str(n.get("uuid", "")) + "|" + str(n.get("auth_str", ""))
+        key = (n.get("type"), n.get("server"), n.get("server_port"),
+               hashlib.sha256(cred.encode()).hexdigest())
+        old = seen.get(key)
+        if old is None:
+            seen[key] = n
+        elif old.get("_region") == "未知" and n.get("_region") != "未知":
+            n["_source"] = old["_source"]
+            seen[key] = n
+    return list(seen.values())
+
+
+TLS_CTX = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+TLS_CTX.check_hostname = False
+TLS_CTX.verify_mode = ssl.CERT_NONE
+
+
+def probe(node):
+    start = time.time()
     try:
-        ip=ipaddress.ip_address(srv)
-        if ip.is_loopback or ip.is_private or ip.is_unspecified: return True
+        sock = socket.create_connection((node["server"], node["server_port"]), timeout=2.5)
     except Exception:
-        if srv in ("localhost",) or srv.endswith(".local"): return True
-    if n.get("type")=="shadowsocks" and str(n.get("method","")).lower() in (
-        "rc4-md5","aes-128-cfb","aes-192-cfb","aes-256-cfb","aes-128-ctr","aes-256-ctr"):
-        return True
-    return False
-before=len(uniq); uniq=[n for n in uniq if not bad(n)]
-print("filtered",before-len(uniq),"left",len(uniq))
-
-REGION_KEYS=[("日本",["日本","JP","Japan"]),("新加坡",["新加坡","SG","Singapore"]),
- ("香港",["香港","HK","Hong Kong"]),("台湾",["台湾","TW","Taiwan"]),
- ("韩国",["韩国","KR","Korea"]),("美国",["美国","US","United States"]),
- ("德国",["德国","DE","Germany"]),("荷兰",["荷兰","NL","Netherlands"]),
- ("英国",["英国","GB","UK","United Kingdom"]),("法国",["法国","FR","France"])]
-def region(n):
-    tag=str(n.get("tag",""))
-    for name,keys in REGION_KEYS:
-        if any(k in tag for k in keys): return name
-    return "未知"
-def proto_score(n):
-    t=n.get("type"); tls=n.get("tls") or {}
-    if t=="vless" and (tls.get("reality") or {}).get("enabled"): return 50
-    if t=="vless" and tls.get("enabled"): return 45
-    if t=="trojan": return 40
-    if t in ("hysteria2","tuic","anytls"): return 35
-    if t=="shadowsocks": return 25
-    if t=="vmess": return 15
-    return 10
-def region_score(r):
-    return {"日本":30,"新加坡":28,"香港":28,"台湾":26,"韩国":24,
-            "美国":15,"荷兰":12,"英国":12,"法国":12,"德国":5}.get(r,8)
-for n in uniq:
-    n["_region"]=region(n)
-    n["_score"]=proto_score(n)+region_score(n["_region"])
-
-udp={"hysteria2","hysteria","tuic"}
-probe_mode="--probe" in sys.argv
-lat={}
-if probe_mode:
-    # Only meaningful on a real network (GitHub Actions runner).
-    # This VM's egress proxy fake-accepts TCP, so local probe
-    # results are worthless (deep_lines) and never claimed.
-    def probe(n):
-        t=time.time()
+        return node, -1, False
+    ms = int((time.time() - start) * 1000)
+    tls_ok = False
+    if has_tls(node):
+        sni = (node.get("tls") or {}).get("server_name") or node["server"]
         try:
-            with socket.create_connection((n["server"],int(n["server_port"])),timeout=2.0):
-                return id(n),int((time.time()-t)*1000)
+            sock.settimeout(2.5)
+            wrapped = TLS_CTX.wrap_socket(sock, server_hostname=sni)
+            tls_ok = True
+            wrapped.close()
         except Exception:
-            return id(n),-1
-    tcp=[n for n in uniq if n.get("type") not in udp]
-    with concurrent.futures.ThreadPoolExecutor(96) as ex:
-        lat=dict(ex.map(probe,tcp))
-    alive=[n for n in tcp if lat.get(id(n),-1)>=0]
-    print("probe alive",len(alive),"/",len(tcp))
-    uniq=alive+[n for n in uniq if n.get("type") in udp]
-    for n in uniq:
-        ms=lat.get(id(n),-1); n["_latency_ms"]=ms
-        if ms>=0: n["_score"]+=max(0,30-ms//20)
-else:
-    for n in uniq: n["_latency_ms"]=-1
+            try:
+                sock.close()
+            except Exception:
+                pass
+            return node, ms, False
+    else:
+        sock.close()
+    return node, ms, tls_ok
 
-uniq.sort(key=lambda n:-n["_score"])
-# quotas: Germany cap 20% of 180, SS cap half, UDP 30
-out=[]; counts={"德国":0,"shadowsocks":0,"udp":0}
-for n in uniq:
-    if len(out)>=180: break
-    if n.get("type") in udp and counts["udp"]>=30: continue
-    if n["_region"]=="德国" and counts["德国"]>=36: continue
-    if n.get("type")=="shadowsocks" and counts["shadowsocks"]>=90: continue
-    out.append(n)
-    if n["_region"]=="德国": counts["德国"]+=1
-    if n.get("type")=="shadowsocks": counts["shadowsocks"]+=1
-    if n.get("type") in udp: counts["udp"]+=1
-tagc={}
-for n in out:
-    tag=n.get("tag") or n.get("type")
-    tagc[tag]=tagc.get(tag,0)+1
-    if tagc[tag]>1: n["tag"]=f"{tag} #{tagc[tag]}"
-doc={"version":1,"outbounds":out,"updated_at":int(time.time()),"count":len(out),
-     "verified":"github-actions-tcp" if probe_mode else "none-local-aggregate",
-     "note":"free public nodes; app re-probes locally and failovers until exit verified"}
-open("/home/hatch/workspace/vpn_study_20261219/lines/lines.json","w").write(json.dumps(doc,ensure_ascii=False))
-meta={"updated_at":doc["updated_at"],"count":len(out),"verified":doc["verified"]}
-open("/home/hatch/workspace/vpn_study_20261219/lines/lines.meta.json","w").write(json.dumps(meta,ensure_ascii=False,indent=1))
-from collections import Counter
-print("lines",len(out),Counter(n["_region"] for n in out),Counter(n.get("type") for n in out))
+
+def score(node, ms, tls_ok, udp=False):
+    if udp:
+        connect, latency = 20, 10
+    else:
+        connect = 40
+        latency = 30.0 if ms <= 50 else max(0.0, 30.0 * (1000 - ms) / 950.0)
+    total = connect + latency + protocol_score(node) + REGION_SCORE.get(node["_region"], 5)
+    return int(round(total))
+
+
+def select_tcp(alive, reserve):
+    alive = sorted(alive, key=lambda x: (-x[0]["_score"], x[0]["server"], x[0]["server_port"]))
+    chosen, chosen_ids = [], set()
+    region_count = collections.Counter()
+    type_count = collections.Counter()
+
+    def try_take(pool, limit, caps, ss_cap, vmess_cap, de_cap):
+        for node, ms, tls_ok in pool:
+            if len(chosen) >= limit:
+                return
+            if id(node) in chosen_ids:
+                continue
+            region, ty = node["_region"], node["type"]
+            if caps and region_count[region] >= caps.get(region, 15):
+                continue
+            if region == "德国" and region_count[region] >= de_cap:
+                continue
+            if ty == "shadowsocks" and type_count[ty] >= ss_cap:
+                continue
+            if ty == "vmess" and type_count[ty] >= vmess_cap:
+                continue
+            chosen.append(node)
+            chosen_ids.add(id(node))
+            region_count[region] += 1
+            type_count[ty] += 1
+
+    near = [x for x in alive if x[0]["_region"] in NEAR_REGIONS]
+    try_take(near, 70, REGION_CAPS, 75, 20, 30)
+    try_take(alive, TCP_TARGET, REGION_CAPS, 75, 20, 30)
+    if len(chosen) < TCP_TARGET:
+        try_take(alive, TCP_TARGET, None, 75, 20, 30)
+    if len(chosen) < TCP_TARGET:
+        try_take(alive, TCP_TARGET, None, TCP_TARGET, TCP_TARGET, 30)
+    if len(chosen) < TCP_TARGET:
+        try_take(alive, TCP_TARGET, None, TCP_TARGET, TCP_TARGET, TCP_TARGET)
+    if len(chosen) < TCP_TARGET and reserve:
+        reserve = sorted(reserve, key=lambda x: (-x[0]["_score"], x[0]["server"]))
+        try_take(reserve, TCP_TARGET, None, TCP_TARGET, TCP_TARGET, TCP_TARGET)
+    return chosen
+
+
+def select_udp(nodes):
+    for n in nodes:
+        n["_latency_ms"] = -1
+        n["_tls_ok"] = False
+        n["_probe"] = "udp-unverified"
+        n["_score"] = score(n, -1, False, udp=True)
+    order = {"hysteria2": 0, "tuic": 1, "hysteria": 2}
+    nodes = sorted(nodes, key=lambda n: (order.get(n["type"], 3), -n["_score"],
+                                         n["server"], n["server_port"]))
+    chosen, chosen_ids = [], set()
+    region_count = collections.Counter()
+
+    def try_take(pool, limit, de_cap, region_cap):
+        for n in pool:
+            if len(chosen) >= limit or id(n) in chosen_ids:
+                continue
+            if n["_region"] == "德国" and region_count[n["_region"]] >= de_cap:
+                continue
+            if region_cap and region_count[n["_region"]] >= region_cap:
+                continue
+            chosen.append(n)
+            chosen_ids.add(id(n))
+            region_count[n["_region"]] += 1
+
+    near = [n for n in nodes if n["_region"] in NEAR_REGIONS]
+    try_take(near, 15, 6, 12)
+    try_take(nodes, UDP_TARGET, 6, 12)
+    if len(chosen) < UDP_TARGET:
+        try_take(nodes, UDP_TARGET, UDP_TARGET, None)
+    return chosen
+
+
+def main():
+    nodes, per_source = load_sources()
+    uniq = dedupe(nodes)
+    print("deduped", len(uniq), flush=True)
+    if len(uniq) < 100:
+        print("too few nodes, keep old lines.json", flush=True)
+        return 1
+
+    tcp_nodes = [n for n in uniq if n["type"] not in UDP_TYPES]
+    udp_nodes = [n for n in uniq if n["type"] in UDP_TYPES]
+    with concurrent.futures.ThreadPoolExecutor(128) as ex:
+        results = list(ex.map(probe, tcp_nodes))
+
+    alive, reserve, tls_failed, tcp_dead = [], [], 0, 0
+    for node, ms, tls_ok in results:
+        if ms < 0:
+            tcp_dead += 1
+            continue
+        if has_tls(node) and not tls_ok:
+            tls_failed += 1
+            continue
+        node["_latency_ms"] = ms
+        node["_tls_ok"] = bool(tls_ok)
+        node["_probe"] = "tcp+tls" if has_tls(node) else "tcp"
+        node["_score"] = score(node, ms, tls_ok)
+        if node["type"] == "vmess" and not has_tls(node):
+            reserve.append((node, ms, tls_ok))
+        else:
+            alive.append((node, ms, tls_ok))
+    print("tcp alive", len(alive), "vmess-plain reserve", len(reserve),
+          "tls failed", tls_failed, "tcp dead", tcp_dead, flush=True)
+    if len(alive) < 30:
+        print("too few alive, keep old lines.json", flush=True)
+        return 1
+
+    chosen = select_tcp(alive, reserve) + select_udp(udp_nodes)
+    chosen.sort(key=lambda n: (-n["_score"], n["server"], n["server_port"]))
+    counters = collections.Counter()
+    for n in chosen:
+        counters[n["_region"]] += 1
+        n["tag"] = "%s%02d" % (n["_region"], counters[n["_region"]])
+
+    now = int(time.time())
+    doc = {
+        "version": 1,
+        "updated_at": now,
+        "count": len(chosen),
+        "verified": "github-actions-tcp+tls",
+        "note": "free public nodes verified from GitHub Actions runner (overseas); app must re-probe locally",
+        "outbounds": chosen,
+    }
+    lines_path = os.path.join(BASE, "lines.json")
+    payload = json.dumps(doc, ensure_ascii=False, indent=1).encode("utf-8")
+    with open(lines_path, "wb") as f:
+        f.write(payload)
+
+    lat = sorted(n["_latency_ms"] for n in chosen if n["_latency_ms"] >= 0)
+    meta = {
+        "version": 1,
+        "updated_at": now,
+        "updated_at_iso": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)),
+        "count": len(chosen),
+        "verified": "github-actions-tcp+tls",
+        "sources": per_source,
+        "deduped": len(uniq),
+        "tcp_alive": len(alive),
+        "tls_failed": tls_failed,
+        "tcp_dead": tcp_dead,
+        "selected_tcp": sum(1 for n in chosen if n["type"] not in UDP_TYPES),
+        "selected_udp": sum(1 for n in chosen if n["type"] in UDP_TYPES),
+        "regions": dict(collections.Counter(n["_region"] for n in chosen).most_common()),
+        "protocols": dict(collections.Counter(n["type"] for n in chosen).most_common()),
+        "latency_ms": {
+            "min": lat[0] if lat else None,
+            "median": lat[len(lat) // 2] if lat else None,
+            "max": lat[-1] if lat else None,
+        },
+        "sha256": hashlib.sha256(payload).hexdigest(),
+    }
+    with open(os.path.join(BASE, "lines.meta.json"), "w", encoding="utf-8") as f:
+        json.dump(meta, f, ensure_ascii=False, indent=1)
+    print("lines", len(chosen), "regions", meta["regions"],
+          "protocols", meta["protocols"], "latency", meta["latency_ms"], flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
