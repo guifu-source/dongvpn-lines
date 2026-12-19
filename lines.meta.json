@@ -1,5 +1,69 @@
 {
- "updated_at": 1797644506,
+ "version": 1,
+ "updated_at": 1797644593,
+ "updated_at_iso": "2026-12-19T01:43:13Z",
  "count": 180,
- "verified": "github-actions-tcp"
+ "verified": "github-actions-tcp+tls",
+ "sources": {
+  "leidahub": {
+   "fetched": 500,
+   "kept": 467
+  },
+  "ripaojiedian": {
+   "fetched": 20,
+   "kept": 20
+  },
+  "ermaozi": {
+   "fetched": 444,
+   "kept": 405
+  },
+  "free-nodes": {
+   "fetched": 61,
+   "kept": 61
+  },
+  "peasoft": {
+   "fetched": 384,
+   "kept": 345
+  }
+ },
+ "deduped": 683,
+ "tcp_alive": 534,
+ "tls_failed": 7,
+ "tcp_dead": 23,
+ "selected_tcp": 150,
+ "selected_udp": 30,
+ "regions": {
+  "日本": 48,
+  "美国": 25,
+  "新加坡": 20,
+  "未知": 15,
+  "香港": 14,
+  "法国": 10,
+  "德国": 10,
+  "西班牙": 6,
+  "英国": 5,
+  "台湾": 5,
+  "瑞典": 4,
+  "澳大利亚": 4,
+  "荷兰": 3,
+  "意大利": 3,
+  "瑞士": 3,
+  "韩国": 2,
+  "印度": 1,
+  "俄罗斯": 1,
+  "加拿大": 1
+ },
+ "protocols": {
+  "vless": 123,
+  "hysteria2": 30,
+  "shadowsocks": 16,
+  "trojan": 10,
+  "anytls": 1
+ },
+ "latency_ms": {
+  "min": 1,
+  "median": 93,
+  "max": 298
+ },
+ "sha256": "216ec2bf46af04a0cebe35127e01f7ce84de2755352a57bc6d801be2d1cc6d0c"
 }
