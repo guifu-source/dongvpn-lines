@@ -148,10 +148,14 @@ def normalize(node, source):
     except Exception:
         return None
     n["server"] = str(n.get("server") or "").strip().strip("[]")
-    if has_reality(n):
-        n.pop("transport", None)
-    elif (n.get("transport") or {}).get("type") in ("ws", "grpc", "httpupgrade"):
-        n.pop("flow", None)
+    # 120: flow/transport and reality/transport conflicts are
+    # server-side requirements; stripping either guarantees
+    # handshake failure while looking legal. Drop the node.
+    if has_reality(n) and n.get("transport"):
+        return None
+    if n.get("flow") and (n.get("transport") or {}).get("type") in (
+            "ws", "grpc", "httpupgrade", "http", "quic"):
+        return None
     return n
 
 
@@ -217,8 +221,9 @@ def parse_link(link):
             if not force and sec not in ("tls", "reality"):
                 return None
             t = {"enabled": True,
-                 "server_name": q.get("sni") or q.get("servername") or q.get("peer") or host}
-            if q.get("insecure") == "1" or q.get("allowInsecure") == "1":
+                 "server_name": q.get("sni") or q.get("servername") or q.get("peer") or q.get("host") or host}
+            if any(str(q.get(k)).lower() in ("1", "true")
+                   for k in ("insecure", "allowInsecure", "allow_insecure")):
                 t["insecure"] = True
             fp = q.get("fp") or q.get("fingerprint")
             if fp or sec == "reality":
@@ -235,22 +240,45 @@ def parse_link(link):
         def transport(o):
             ty = q.get("type") or q.get("net")
             if ty == "ws":
-                o["transport"] = {"type": "ws", "path": q.get("path", "/"),
-                                  "headers": {"Host": q.get("host") or q.get("sni") or ""}}
+                raw_path = q.get("path", "/").split("#")[0]
+                m = re.search(r"[?&]ed=(\d+)", raw_path)
+                clean = re.sub(r"[?&]ed=\d+", "", raw_path) or "/"
+                ws = {"type": "ws", "path": clean,
+                      "headers": {"Host": q.get("host") or q.get("sni") or ""}}
+                if m and int(m.group(1)) > 0:
+                    ws["max_early_data"] = int(m.group(1))
+                    ws["early_data_header_name"] = "Sec-WebSocket-Protocol"
+                o["transport"] = ws
             elif ty == "grpc":
                 o["transport"] = {"type": "grpc",
                                   "service_name": q.get("serviceName") or q.get("path") or ""}
             elif ty == "httpupgrade":
                 o["transport"] = {"type": "httpupgrade", "path": q.get("path", "/"),
                                   "host": q.get("host", "")}
+            elif ty in ("http", "h2"):
+                o["transport"] = {"type": "http", "path": q.get("path", "/"),
+                                  "host": [q.get("host", "")]}
+            elif ty in (None, "", "tcp", "raw", "none"):
+                pass
+            else:
+                # 120: unknown transport left bare = dead node
+                # that still passes TCP probe. Drop it.
+                return False
+            return True
 
         if scheme == "ss":
             dec = main if "@" in main else b64(main)
             host, port = hp(dec)
             cred = dec.rsplit("@", 1)[0]
             mp = cred if ":" in cred else b64(cred)
-            return {"type": "shadowsocks", "tag": name, "server": host, "server_port": port,
-                    "method": mp.split(":")[0], "password": mp.split(":", 1)[1]}
+            o = {"type": "shadowsocks", "tag": name, "server": host, "server_port": port,
+                 "method": mp.split(":")[0], "password": mp.split(":", 1)[1]}
+            if q.get("plugin"):
+                parts = q["plugin"].split(";")
+                o["plugin"] = parts[0]
+                if len(parts) > 1:
+                    o["plugin_opts"] = ";".join(parts[1:])
+            return o
         if scheme in ("trojan", "vless"):
             host, port = hp(main)
             cred = unquote(main.rsplit("@", 1)[0])
@@ -261,7 +289,8 @@ def parse_link(link):
                 o["tls"] = t
             if q.get("flow"):
                 o["flow"] = q["flow"]
-            transport(o)
+            if not transport(o):
+                return None
             return o
         if scheme in ("hysteria2", "hy2"):
             host, port = hp(main)
@@ -272,6 +301,13 @@ def parse_link(link):
                 o["tls"] = t
             if q.get("obfs"):
                 o["obfs"] = {"type": q["obfs"], "password": q.get("obfs-password", "")}
+            if q.get("mport"):
+                o["server_ports"] = [
+                    (x.strip().replace("-", ":") if "-" in x
+                     else x.strip() + ":" + x.strip())
+                    for x in q["mport"].split(",") if x.strip()]
+            if q.get("pinSHA256") and o.get("tls"):
+                o["tls"]["certificate_sha256"] = q["pinSHA256"]
             return o
         if scheme == "tuic":
             host, port = hp(main)
@@ -300,13 +336,32 @@ def parse_link(link):
                  "security": jj.get("scy") or "auto",
                  "alter_id": int(jj.get("aid") or 0)}
             if jj.get("tls") == "tls":
-                o["tls"] = {"enabled": True, "server_name": jj.get("sni") or host}
+                o["tls"] = {"enabled": True,
+                            "server_name": jj.get("sni") or jj.get("host") or host}
+                if str(jj.get("allowInsecure")).lower() in ("1", "true"):
+                    o["tls"]["insecure"] = True
+                if jj.get("alpn"):
+                    o["tls"]["alpn"] = str(jj["alpn"]).split(",")
+                fp = jj.get("fp") or jj.get("fingerprint")
+                if fp:
+                    ok = {"chrome", "firefox", "edge", "safari", "360", "qq",
+                          "ios", "android", "random", "randomized"}
+                    o["tls"]["utls"] = {"enabled": True,
+                                        "fingerprint": fp if fp in ok else "chrome"}
             net = jj.get("net")
             if net == "ws":
                 o["transport"] = {"type": "ws", "path": jj.get("path", "/"),
                                   "headers": {"Host": jj.get("host", "")}}
             elif net == "grpc":
                 o["transport"] = {"type": "grpc", "service_name": jj.get("path", "")}
+            elif net == "httpupgrade":
+                o["transport"] = {"type": "httpupgrade",
+                                  "path": jj.get("path", "/"),
+                                  "host": jj.get("host", "")}
+            elif net in ("", "tcp", "raw", None):
+                pass
+            else:
+                return None
             return o
     except Exception:
         return None
@@ -537,8 +592,12 @@ def dedupe(nodes):
     seen = {}
     for n in nodes:
         cred = str(n.get("password", "")) + "|" + str(n.get("uuid", "")) + "|" + str(n.get("auth_str", ""))
+        tls = n.get("tls") or {}
         key = (n.get("type"), n.get("server"), n.get("server_port"),
-               hashlib.sha256(cred.encode()).hexdigest())
+               hashlib.sha256(cred.encode()).hexdigest(),
+               tls.get("server_name"), n.get("flow"),
+               hashlib.sha256(str(n.get("transport")).encode()).hexdigest(),
+               (tls.get("reality") or {}).get("public_key"))
         old = seen.get(key)
         if old is None:
             seen[key] = n
@@ -594,8 +653,14 @@ def select_tcp(alive, reserve):
     chosen, chosen_ids = [], set()
     region_count = collections.Counter()
     type_count = collections.Counter()
+    clone_count = collections.Counter()
 
-    def try_take(pool, limit, caps, ss_cap, vmess_cap, de_cap):
+    def clone_key(node):
+        cred = str(node.get("password", "")) + str(node.get("uuid", "")) + str(node.get("auth_str", ""))
+        sni = (node.get("tls") or {}).get("server_name", "")
+        return (node.get("type"), hashlib.sha256(cred.encode()).hexdigest(), sni)
+
+    def try_take(pool, limit, caps, ss_cap, vmess_cap, de_cap, clone_cap=8):
         for node, ms, tls_ok in pool:
             if len(chosen) >= limit:
                 return
@@ -610,7 +675,10 @@ def select_tcp(alive, reserve):
                 continue
             if ty == "vmess" and type_count[ty] >= vmess_cap:
                 continue
+            if clone_cap and clone_count[clone_key(node)] >= clone_cap:
+                continue
             chosen.append(node)
+            clone_count[clone_key(node)] += 1
             chosen_ids.add(id(node))
             region_count[region] += 1
             type_count[ty] += 1
