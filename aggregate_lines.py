@@ -1,21 +1,39 @@
 import base64
 import collections
 import concurrent.futures
+import copy
 import hashlib
 import ipaddress
 import json
 import os
 import re
+import secrets
+import shutil
 import socket
 import ssl
+import subprocess
 import sys
+import tempfile
 import time
+import urllib.error
 import urllib.request
-from urllib.parse import parse_qs, unquote
+from urllib.parse import parse_qs, quote, unquote, urlencode
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 TCP_TARGET = 150
 UDP_TARGET = 30
+# 122: TCP+bare-TLS only proves the entrance is open (Reality
+# fallback / CF anycast fake-alive, dead credentials, truncated
+# ws path all pass). Oversample candidates, then keep only nodes
+# whose real sing-box handshake (Clash API delay through the exact
+# outbound) returns delay > 0. Final cut happens after that.
+TCP_CANDIDATES = 450
+UDP_CANDIDATES = 90
+HANDSHAKE_TIMEOUT_MS = 5000
+HANDSHAKE_URL = "https://1.1.1.1/cdn-cgi/trace"
+HANDSHAKE_WORKERS = 32
+HANDSHAKE_CHUNK = 60
+MIN_VERIFIED_TCP = 30
 UDP_TYPES = {"hysteria2", "hysteria", "tuic"}
 ALLOWED_TYPES = UDP_TYPES | {"shadowsocks", "vless", "vmess", "trojan", "anytls"}
 SS_METHODS = {
@@ -139,6 +157,38 @@ def protocol_score(node):
     return 5
 
 
+def clean_transport(n):
+    # 122: truncated/contaminated ws path = drop the node, do not
+    # guess-repair it. parse_link already strips the # remark for
+    # link sources, but sing-box.json / clash / vmess nodes bypass
+    # it (live sample: path "/tyxyws#telegram--..." -> server 404
+    # on upgrade). A path cut mid-token cannot be detected here;
+    # the sing-box delay handshake below catches that.
+    tr = n.get("transport")
+    if tr is None:
+        return True
+    if not isinstance(tr, dict):
+        return False
+    ty = tr.get("type")
+    if ty not in ("ws", "grpc", "httpupgrade", "http", "quic"):
+        return False
+    if ty in ("ws", "httpupgrade", "http"):
+        path = tr.get("path") or "/"
+        if not isinstance(path, str):
+            return False
+        if ("#" in path or not path.startswith("/")
+                or any(c.isspace() or ord(c) < 32 or c == "\\" for c in path)):
+            return False
+        m = re.search(r"[?&]ed=(\d+)", path)
+        if m:
+            path = re.sub(r"[?&]ed=\d+", "", path) or "/"
+            if ty == "ws" and int(m.group(1)) > 0:
+                tr["max_early_data"] = int(m.group(1))
+                tr["early_data_header_name"] = "Sec-WebSocket-Protocol"
+        tr["path"] = path
+    return True
+
+
 def normalize(node, source):
     n = {k: v for k, v in node.items() if not k.startswith("_")}
     n["_source"] = source
@@ -148,6 +198,13 @@ def normalize(node, source):
     except Exception:
         return None
     n["server"] = str(n.get("server") or "").strip().strip("[]")
+    # detour points at an outbound that will not exist in the app
+    # pool or in the verify chunk; such a node cannot be honestly
+    # handshake-verified standalone. Drop it.
+    if n.get("detour"):
+        return None
+    if not clean_transport(n):
+        return None
     # 120: flow/transport and reality/transport conflicts are
     # server-side requirements; stripping either guarantees
     # handshake failure while looking legal. Drop the node.
@@ -648,7 +705,7 @@ def score(node, ms, tls_ok, udp=False):
     return int(round(total))
 
 
-def select_tcp(alive, reserve):
+def select_tcp(alive, reserve, target=TCP_TARGET, clone_cap=8):
     alive = sorted(alive, key=lambda x: (-x[0]["_score"], x[0]["server"], x[0]["server_port"]))
     chosen, chosen_ids = [], set()
     region_count = collections.Counter()
@@ -660,7 +717,7 @@ def select_tcp(alive, reserve):
         sni = (node.get("tls") or {}).get("server_name", "")
         return (node.get("type"), hashlib.sha256(cred.encode()).hexdigest(), sni)
 
-    def try_take(pool, limit, caps, ss_cap, vmess_cap, de_cap, clone_cap=8):
+    def try_take(pool, limit, caps, ss_cap, vmess_cap, de_cap):
         for node, ms, tls_ok in pool:
             if len(chosen) >= limit:
                 return
@@ -684,26 +741,27 @@ def select_tcp(alive, reserve):
             type_count[ty] += 1
 
     near = [x for x in alive if x[0]["_region"] in NEAR_REGIONS]
-    try_take(near, 70, REGION_CAPS, 75, 20, 30)
-    try_take(alive, TCP_TARGET, REGION_CAPS, 75, 20, 30)
-    if len(chosen) < TCP_TARGET:
-        try_take(alive, TCP_TARGET, None, 75, 20, 30)
-    if len(chosen) < TCP_TARGET:
-        try_take(alive, TCP_TARGET, None, TCP_TARGET, TCP_TARGET, 30)
-    if len(chosen) < TCP_TARGET:
-        try_take(alive, TCP_TARGET, None, TCP_TARGET, TCP_TARGET, TCP_TARGET)
-    if len(chosen) < TCP_TARGET and reserve:
+    try_take(near, min(70, target), REGION_CAPS, 75, 20, 30)
+    try_take(alive, target, REGION_CAPS, 75, 20, 30)
+    if len(chosen) < target:
+        try_take(alive, target, None, 75, 20, 30)
+    if len(chosen) < target:
+        try_take(alive, target, None, target, target, 30)
+    if len(chosen) < target:
+        try_take(alive, target, None, target, target, target)
+    if len(chosen) < target and reserve:
         reserve = sorted(reserve, key=lambda x: (-x[0]["_score"], x[0]["server"]))
-        try_take(reserve, TCP_TARGET, None, TCP_TARGET, TCP_TARGET, TCP_TARGET)
+        try_take(reserve, target, None, target, target, target)
     return chosen
 
 
-def select_udp(nodes):
-    for n in nodes:
-        n["_latency_ms"] = -1
-        n["_tls_ok"] = False
-        n["_probe"] = "udp-unverified"
-        n["_score"] = score(n, -1, False, udp=True)
+def select_udp(nodes, target=UDP_TARGET, prescored=False):
+    if not prescored:
+        for n in nodes:
+            n["_latency_ms"] = -1
+            n["_tls_ok"] = False
+            n["_probe"] = "udp-unverified"
+            n["_score"] = score(n, -1, False, udp=True)
     order = {"hysteria2": 0, "tuic": 1, "hysteria": 2}
     nodes = sorted(nodes, key=lambda n: (order.get(n["type"], 3), -n["_score"],
                                          n["server"], n["server_port"]))
@@ -723,11 +781,142 @@ def select_udp(nodes):
             region_count[n["_region"]] += 1
 
     near = [n for n in nodes if n["_region"] in NEAR_REGIONS]
-    try_take(near, 15, 6, 12)
-    try_take(nodes, UDP_TARGET, 6, 12)
-    if len(chosen) < UDP_TARGET:
-        try_take(nodes, UDP_TARGET, UDP_TARGET, None)
+    try_take(near, min(15, target), 6, 12)
+    try_take(nodes, target, 6, 12)
+    if len(chosen) < target:
+        try_take(nodes, target, target, None)
     return chosen
+
+
+def find_sing_box():
+    for cand in (os.environ.get("SING_BOX_BIN"), shutil.which("sing-box"),
+                 os.path.join(BASE, "sing-box"), "/tmp/sing-box-bin"):
+        if cand and os.path.isfile(cand) and os.access(cand, os.X_OK):
+            return cand
+    return None
+
+
+def _free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def _delay_once(port, secret, tag):
+    # Same probe the app uses (clashDelay): IP-literal URL so DNS
+    # cannot fake-kill, delay > 0 means the kernel really dialed
+    # through this exact outbound and got an HTTP response back.
+    q = urlencode({"url": HANDSHAKE_URL, "timeout": HANDSHAKE_TIMEOUT_MS})
+    req = urllib.request.Request(
+        "http://127.0.0.1:%d/proxies/%s/delay?%s" % (port, quote(tag, safe=""), q),
+        headers={"Authorization": "Bearer " + secret})
+    try:
+        with urllib.request.urlopen(req, timeout=HANDSHAKE_TIMEOUT_MS / 1000 + 3) as r:
+            delay = int(json.loads(r.read().decode("utf-8", "ignore")).get("delay", -1))
+            return delay if delay > 0 else -1
+    except Exception:
+        return -1
+
+
+def _verify_chunk(binary, chunk):
+    # Returns {id(node): delay_ms} for delay > 0 only. One bad
+    # outbound makes sing-box reject the whole config, so a chunk
+    # that fails `check` or startup is bisected until the bad
+    # node is isolated and dropped; the rest still get verified.
+    if not chunk:
+        return {}
+    port = _free_port()
+    secret = secrets.token_hex(16)
+    tags = {}
+    outbounds = []
+    for i, node in enumerate(chunk):
+        tag = "cand%04d" % i
+        tags[tag] = node
+        o = {k: copy.deepcopy(v) for k, v in node.items()
+             if not k.startswith("_")}
+        o["tag"] = tag
+        outbounds.append(o)
+    outbounds.append({"type": "direct", "tag": "direct"})
+    config = {
+        "log": {"level": "error"},
+        "outbounds": outbounds,
+        "route": {"final": "direct"},
+        "experimental": {"clash_api": {
+            "external_controller": "127.0.0.1:%d" % port,
+            "secret": secret}},
+    }
+    fd, cfg_path = tempfile.mkstemp(prefix="lines-verify-", suffix=".json")
+    proc = None
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(config, f)
+        os.chmod(cfg_path, 0o600)
+        chk = subprocess.run([binary, "check", "-c", cfg_path],
+                             capture_output=True, timeout=60)
+        if chk.returncode != 0:
+            raise RuntimeError("config check failed")
+        proc = subprocess.Popen([binary, "run", "-c", cfg_path],
+                                stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL)
+        deadline = time.time() + 15
+        up = False
+        while time.time() < deadline:
+            if proc.poll() is not None:
+                break
+            try:
+                req = urllib.request.Request(
+                    "http://127.0.0.1:%d/version" % port,
+                    headers={"Authorization": "Bearer " + secret})
+                with urllib.request.urlopen(req, timeout=2) as r:
+                    up = r.status == 200
+                if up:
+                    break
+            except Exception:
+                time.sleep(0.3)
+        if not up:
+            raise RuntimeError("clash api did not come up")
+
+        def test(tag):
+            delay = _delay_once(port, secret, tag)
+            if delay <= 0:
+                delay = _delay_once(port, secret, tag)
+            return tag, delay
+
+        out = {}
+        with concurrent.futures.ThreadPoolExecutor(HANDSHAKE_WORKERS) as ex:
+            for tag, delay in ex.map(test, list(tags)):
+                if delay > 0:
+                    out[id(tags[tag])] = delay
+        return out
+    except Exception:
+        if len(chunk) == 1:
+            return {}
+        mid = len(chunk) // 2
+        merged = _verify_chunk(binary, chunk[:mid])
+        merged.update(_verify_chunk(binary, chunk[mid:]))
+        return merged
+    finally:
+        if proc is not None and proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except Exception:
+                proc.kill()
+        try:
+            os.unlink(cfg_path)
+        except OSError:
+            pass
+
+
+def handshake_verify(binary, candidates):
+    delays = {}
+    for i in range(0, len(candidates), HANDSHAKE_CHUNK):
+        chunk = candidates[i:i + HANDSHAKE_CHUNK]
+        got = _verify_chunk(binary, chunk)
+        delays.update(got)
+        print("handshake chunk", i // HANDSHAKE_CHUNK,
+              "candidates", len(chunk), "delay>0", len(got), flush=True)
+    return delays
 
 
 def main():
@@ -765,7 +954,44 @@ def main():
         print("too few alive, keep old lines.json", flush=True)
         return 1
 
-    chosen = select_tcp(alive, reserve) + select_udp(udp_nodes)
+    # 122: oversample, real-handshake verify, keep delay > 0 only.
+    # No sing-box binary or too few verified = keep the old
+    # lines.json; never publish entrance-alive-only nodes again.
+    binary = find_sing_box()
+    if not binary:
+        print("sing-box binary not found, keep old lines.json", flush=True)
+        return 1
+    tcp_candidates = select_tcp(alive, reserve, target=TCP_CANDIDATES, clone_cap=4)
+    udp_candidates = select_udp(udp_nodes, target=UDP_CANDIDATES)
+    candidates = tcp_candidates + udp_candidates
+    print("handshake candidates tcp", len(tcp_candidates),
+          "udp", len(udp_candidates), flush=True)
+    delays = handshake_verify(binary, candidates)
+    probe_info = {id(n): (ms, tls_ok) for n, ms, tls_ok in alive + reserve}
+    verified_tcp, verified_udp = [], []
+    for node in candidates:
+        delay = delays.get(id(node), -1)
+        if delay <= 0:
+            continue
+        node["_tcp_ms"] = node.get("_latency_ms", -1)
+        node["_handshake_ms"] = delay
+        node["_latency_ms"] = delay
+        node["_tls_ok"] = True
+        node["_probe"] = "sing-box-delay"
+        node["_score"] = score(node, delay, True)
+        if node["type"] in UDP_TYPES:
+            verified_udp.append(node)
+        else:
+            ms, tls_ok = probe_info.get(id(node), (delay, True))
+            verified_tcp.append((node, ms, tls_ok))
+    print("handshake verified tcp", len(verified_tcp),
+          "udp", len(verified_udp), "of", len(candidates), flush=True)
+    if len(verified_tcp) < MIN_VERIFIED_TCP:
+        print("too few handshake-verified, keep old lines.json", flush=True)
+        return 1
+
+    chosen = (select_tcp(verified_tcp, [], target=TCP_TARGET)
+              + select_udp(verified_udp, target=UDP_TARGET, prescored=True))
     chosen.sort(key=lambda n: (-n["_score"], n["server"], n["server_port"]))
     counters = collections.Counter()
     for n in chosen:
@@ -777,8 +1003,8 @@ def main():
         "version": 1,
         "updated_at": now,
         "count": len(chosen),
-        "verified": "github-actions-tcp+tls",
-        "note": "free public nodes verified from GitHub Actions runner (overseas); app must re-probe locally",
+        "verified": "github-actions-sing-box-delay",
+        "note": "free public nodes real-handshake verified (sing-box Clash delay > 0) from GitHub Actions runner (overseas); app must re-probe locally",
         "outbounds": chosen,
     }
     lines_path = os.path.join(BASE, "lines.json")
@@ -792,10 +1018,13 @@ def main():
         "updated_at": now,
         "updated_at_iso": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)),
         "count": len(chosen),
-        "verified": "github-actions-tcp+tls",
+        "verified": "github-actions-sing-box-delay",
         "sources": per_source,
         "deduped": len(uniq),
         "tcp_alive": len(alive),
+        "handshake_candidates": len(candidates),
+        "handshake_verified_tcp": len(verified_tcp),
+        "handshake_verified_udp": len(verified_udp),
         "tls_failed": tls_failed,
         "tcp_dead": tcp_dead,
         "selected_tcp": sum(1 for n in chosen if n["type"] not in UDP_TYPES),

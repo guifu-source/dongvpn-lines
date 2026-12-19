@@ -20,13 +20,27 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Aggregate and verify lines
+      # 122: real-handshake verification needs the official
+      # sing-box binary (same 1.12.22 as the app libbox).
+      # The script fails closed (keeps old lines.json) if the
+      # binary or its Clash API is missing.
+      - name: Install sing-box 1.12.22
+        run: |
+          curl -fsSL -o /tmp/sing-box.tar.gz \
+            https://github.com/SagerNet/sing-box/releases/download/v1.12.22/sing-box-1.12.22-linux-amd64.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          install -m 0755 /tmp/sing-box-1.12.22-linux-amd64/sing-box "$GITHUB_WORKSPACE/sing-box"
+          "$GITHUB_WORKSPACE/sing-box" version
+          "$GITHUB_WORKSPACE/sing-box" version | grep -q with_clash_api
+      - name: Aggregate and handshake-verify lines
+        env:
+          SING_BOX_BIN: ${{ github.workspace }}/sing-box
         run: python aggregate_lines.py
       - name: Commit lines if changed
         run: |
