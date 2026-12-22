@@ -1,74 +1,75 @@
 {
  "version": 1,
- "updated_at": 1797866816,
- "updated_at_iso": "2026-12-21T15:26:56Z",
- "count": 136,
+ "updated_at": 1797899954,
+ "updated_at_iso": "2026-12-22T00:39:14Z",
+ "count": 149,
  "verified": "github-actions-sing-box-delay",
  "sources": {
   "leidahub": {
-   "fetched": 496,
-   "kept": 457
+   "fetched": 500,
+   "kept": 461
   },
   "ripaojiedian": {
    "fetched": 28,
    "kept": 18
   },
   "ermaozi": {
-   "fetched": 532,
-   "kept": 483
+   "fetched": 514,
+   "kept": 438
   },
   "free-nodes": {
    "fetched": 61,
    "kept": 52
   },
   "peasoft": {
-   "fetched": 404,
-   "kept": 359
+   "fetched": 458,
+   "kept": 386
   }
  },
- "deduped": 907,
- "tcp_alive": 704,
- "handshake_candidates": 363,
- "handshake_verified_tcp": 106,
- "handshake_verified_udp": 71,
- "tls_failed": 15,
- "tcp_dead": 21,
- "selected_tcp": 106,
+ "deduped": 764,
+ "tcp_alive": 567,
+ "handshake_candidates": 337,
+ "handshake_verified_tcp": 119,
+ "handshake_verified_udp": 66,
+ "tls_failed": 11,
+ "tcp_dead": 15,
+ "selected_tcp": 119,
  "selected_udp": 30,
  "regions": {
-  "美国": 27,
+  "美国": 28,
   "日本": 20,
-  "香港": 14,
-  "新加坡": 14,
-  "荷兰": 14,
+  "新加坡": 16,
+  "荷兰": 16,
+  "香港": 15,
   "德国": 11,
-  "英国": 7,
-  "未知": 7,
-  "韩国": 4,
-  "加拿大": 4,
-  "瑞典": 2,
+  "未知": 10,
+  "韩国": 7,
+  "加拿大": 6,
+  "英国": 6,
   "澳大利亚": 2,
-  "法国": 2,
+  "芬兰": 2,
   "西班牙": 2,
-  "台湾": 1,
-  "意大利": 1,
   "瑞士": 1,
+  "法国": 1,
+  "意大利": 1,
+  "瑞典": 1,
   "越南": 1,
   "泰国": 1,
-  "芬兰": 1
+  "马来西亚": 1,
+  "土耳其": 1
  },
  "protocols": {
-  "shadowsocks": 56,
+  "shadowsocks": 58,
   "hysteria2": 30,
-  "vless": 23,
-  "trojan": 13,
-  "vmess": 12,
+  "vless": 29,
+  "trojan": 19,
+  "vmess": 11,
   "anytls": 2
  },
  "latency_ms": {
-  "min": 70,
-  "median": 325,
-  "max": 4605
+  "min": 78,
+  "median": 324,
+  "max": 2647
  },
- "sha256": "fe7ca5b977611a8f7e100c29e888e4e8f64fe7add1777afa501dac0760bda9be"
+ "sha256": "ff327afbdf646086517631654814c918abac48c6069ccf7ca184c72bff7adc21"
 }
