@@ -1,75 +1,77 @@
 {
  "version": 1,
- "updated_at": 1798410023,
- "updated_at_iso": "2026-12-27T22:20:23Z",
- "count": 109,
+ "updated_at": 1798440012,
+ "updated_at_iso": "2026-12-28T06:40:12Z",
+ "count": 112,
  "verified": "github-actions-sing-box-delay",
  "sources": {
   "leidahub": {
    "fetched": 500,
-   "kept": 481
+   "kept": 480
   },
   "ripaojiedian": {
-   "fetched": 26,
-   "kept": 16
+   "fetched": 23,
+   "kept": 15
   },
   "ermaozi": {
-   "fetched": 630,
-   "kept": 400
+   "fetched": 647,
+   "kept": 417
   },
   "free-nodes": {
    "fetched": 61,
    "kept": 52
   },
   "peasoft": {
-   "fetched": 597,
-   "kept": 375
+   "fetched": 599,
+   "kept": 381
   }
  },
- "deduped": 987,
- "tcp_alive": 793,
- "handshake_candidates": 314,
- "handshake_verified_tcp": 79,
- "handshake_verified_udp": 49,
- "tls_failed": 9,
- "tcp_dead": 82,
- "selected_tcp": 79,
+ "deduped": 944,
+ "tcp_alive": 786,
+ "handshake_candidates": 290,
+ "handshake_verified_tcp": 82,
+ "handshake_verified_udp": 39,
+ "tls_failed": 17,
+ "tcp_dead": 43,
+ "selected_tcp": 82,
  "selected_udp": 30,
  "regions": {
   "日本": 21,
   "美国": 16,
-  "香港": 14,
-  "荷兰": 11,
+  "荷兰": 12,
   "新加坡": 10,
-  "未知": 9,
-  "法国": 4,
-  "英国": 4,
-  "德国": 4,
-  "韩国": 3,
-  "越南": 2,
+  "未知": 8,
+  "香港": 7,
+  "法国": 7,
+  "德国": 6,
+  "韩国": 5,
+  "英国": 5,
+  "意大利": 2,
   "加拿大": 2,
-  "波兰": 1,
+  "台湾": 1,
   "印度": 1,
-  "瑞典": 1,
-  "意大利": 1,
   "西班牙": 1,
+  "瑞典": 1,
   "澳大利亚": 1,
   "印度尼西亚": 1,
-  "泰国": 1,
-  "芬兰": 1
+  "俄罗斯": 1,
+  "越南": 1,
+  "土耳其": 1,
+  "芬兰": 1,
+  "泰国": 1
  },
  "protocols": {
-  "shadowsocks": 41,
+  "shadowsocks": 40,
   "hysteria2": 30,
-  "vless": 25,
-  "vmess": 10,
-  "trojan": 2,
-  "anytls": 1
+  "vless": 28,
+  "vmess": 8,
+  "trojan": 4,
+  "anytls": 2
  },
  "latency_ms": {
-  "min": 70,
-  "median": 333,
-  "max": 2888
+  "min": 66,
+  "median": 336,
+  "max": 3633
  },
- "sha256": "a68c305b05e13d158c39a803e67cec230fc9152b410135e6bcc935018b03db99"
+ "sha256": "d0a2e6f3db739466e82bdaf93e31a19144394629fe766b68a807d2e2da79af48"
 }
