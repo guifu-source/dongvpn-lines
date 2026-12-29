@@ -1,75 +1,75 @@
 {
  "version": 1,
- "updated_at": 1798497057,
- "updated_at_iso": "2026-12-28T22:30:57Z",
- "count": 107,
+ "updated_at": 1798528377,
+ "updated_at_iso": "2026-12-29T07:12:57Z",
+ "count": 128,
  "verified": "github-actions-sing-box-delay",
  "sources": {
   "leidahub": {
    "fetched": 500,
-   "kept": 476
+   "kept": 480
   },
   "ripaojiedian": {
-   "fetched": 23,
-   "kept": 15
+   "fetched": 29,
+   "kept": 23
   },
   "ermaozi": {
-   "fetched": 605,
-   "kept": 368
+   "fetched": 606,
+   "kept": 358
   },
   "free-nodes": {
    "fetched": 61,
    "kept": 52
   },
   "peasoft": {
-   "fetched": 552,
-   "kept": 320
+   "fetched": 604,
+   "kept": 382
   }
  },
- "deduped": 876,
- "tcp_alive": 717,
- "handshake_candidates": 283,
- "handshake_verified_tcp": 77,
- "handshake_verified_udp": 45,
- "tls_failed": 17,
- "tcp_dead": 39,
- "selected_tcp": 77,
+ "deduped": 947,
+ "tcp_alive": 774,
+ "handshake_candidates": 334,
+ "handshake_verified_tcp": 98,
+ "handshake_verified_udp": 54,
+ "tls_failed": 20,
+ "tcp_dead": 37,
+ "selected_tcp": 98,
  "selected_udp": 30,
  "regions": {
-  "日本": 18,
-  "美国": 16,
-  "荷兰": 14,
-  "香港": 13,
-  "未知": 8,
-  "新加坡": 8,
-  "法国": 5,
-  "英国": 5,
-  "德国": 5,
-  "加拿大": 2,
+  "日本": 23,
+  "美国": 20,
+  "香港": 16,
+  "荷兰": 13,
+  "新加坡": 10,
+  "德国": 9,
+  "未知": 7,
+  "韩国": 7,
+  "加拿大": 4,
+  "英国": 3,
   "瑞典": 2,
+  "马来西亚": 2,
+  "法国": 2,
+  "泰国": 2,
+  "越南": 2,
   "台湾": 1,
-  "印度": 1,
-  "韩国": 1,
-  "芬兰": 1,
   "意大利": 1,
-  "马来西亚": 1,
+  "芬兰": 1,
   "西班牙": 1,
   "印度尼西亚": 1,
-  "澳大利亚": 1,
-  "泰国": 1,
-  "越南": 1
+  "俄罗斯": 1
  },
  "protocols": {
-  "shadowsocks": 35,
-  "vless": 31,
+  "vless": 42,
+  "shadowsocks": 41,
   "hysteria2": 30,
-  "vmess": 9,
-  "trojan": 2
+  "vmess": 11,
+  "trojan": 3,
+  "anytls": 1
  },
  "latency_ms": {
-  "min": 25,
-  "median": 353,
-  "max": 3479
+  "min": 35,
+  "median": 364,
+  "max": 3840
  },
- "sha256": "abcc0efde0d8a03ed92cb1a9df03ff98654e3c65ebb6bc22f4d5485bc58d4c5c"
+ "sha256": "1175e8318f81339f39dc5770e92015317c0b524812b343cdc372cc31e38023b5"
 }
