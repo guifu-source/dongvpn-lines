@@ -1,39 +1,10 @@
 {
  "version": 1,
- "updated_at": 1798612451,
- "count": 114,
+ "updated_at": 1798659420,
+ "count": 101,
  "verified": "github-actions-sing-box-delay",
  "note": "free public nodes real-handshake verified (sing-box Clash delay > 0) from GitHub Actions runner (overseas); app must re-probe locally",
  "outbounds": [
-  {
-   "type": "vless",
-   "tag": "加拿大01",
-   "server": "178.93.212.34",
-   "server_port": 52014,
-   "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-   "tls": {
-    "enabled": true,
-    "server_name": "cloudflare.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "random"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-     "short_id": "d4b7e8c1a9f2b3e5"
-    }
-   },
-   "flow": "xtls-rprx-vision",
-   "_source": "ermaozi",
-   "_region": "加拿大",
-   "_latency_ms": 101,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 94,
-   "_tcp_ms": 49,
-   "_handshake_ms": 101
-  },
   {
    "tag": "日本01",
    "server": "116.206.93.33",
@@ -57,15 +28,45 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 262,
+   "_latency_ms": 255,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 93,
-   "_tcp_ms": 135,
-   "_handshake_ms": 262
+   "_score": 94,
+   "_tcp_ms": 119,
+   "_handshake_ms": 255
   },
   {
    "tag": "日本02",
+   "server": "38.207.136.179",
+   "server_port": 443,
+   "type": "vless",
+   "uuid": "aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6",
+   "packet_encoding": "xudp",
+   "flow": "xtls-rprx-vision",
+   "tls": {
+    "enabled": true,
+    "server_name": "www.apple.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co",
+     "short_id": "e60808a5876b245d"
+    }
+   },
+   "_source": "leidahub",
+   "_region": "日本",
+   "_latency_ms": 250,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 94,
+   "_tcp_ms": 119,
+   "_handshake_ms": 250
+  },
+  {
+   "tag": "日本03",
    "server": "158.101.151.157",
    "server_port": 443,
    "type": "vless",
@@ -87,16 +88,16 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 270,
+   "_latency_ms": 257,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 93,
-   "_tcp_ms": 148,
-   "_handshake_ms": 270
+   "_tcp_ms": 119,
+   "_handshake_ms": 257
   },
   {
-   "tag": "日本03",
-   "server": "82.47.148.34",
+   "tag": "日本04",
+   "server": "82.47.148.7",
    "server_port": 52014,
    "type": "vless",
    "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
@@ -117,94 +118,35 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 305,
+   "_latency_ms": 302,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 92,
-   "_tcp_ms": 165,
-   "_handshake_ms": 305
-  },
-  {
-   "type": "vless",
-   "tag": "荷兰01",
-   "server": "swi-mws.msemse.ru",
-   "server_port": 443,
-   "uuid": "06285b43-b428-4512-9e49-715154406d4a",
-   "tls": {
-    "enabled": true,
-    "server_name": "swi-mws.msemse.ru",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "firefox"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "nwdK4xjPOyzJol-WvLA1IxL9hdXmOJp7W6KOXWY2yyw",
-     "short_id": "eb13cdb2a5bce514"
-    }
-   },
-   "flow": "xtls-rprx-vision",
-   "_source": "ermaozi",
-   "_region": "荷兰",
-   "_latency_ms": 254,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 90,
-   "_tcp_ms": 524,
-   "_handshake_ms": 254
+   "_tcp_ms": 144,
+   "_handshake_ms": 302
   },
   {
    "tag": "美国01",
-   "server": "129.153.202.120",
-   "server_port": 443,
+   "server": "179.254.94.184",
+   "server_port": 8443,
    "type": "hysteria2",
-   "password": "7afc60e328294e377a62701d4678e4d0",
+   "password": "0b396097d052915ef304b40d2bda6a2d",
    "tls": {
     "enabled": true,
-    "server_name": "www.bing.com",
     "insecure": true
    },
    "_source": "leidahub",
    "_region": "美国",
-   "_latency_ms": 102,
+   "_latency_ms": 127,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 88,
    "_tcp_ms": -1,
-   "_handshake_ms": 102
-  },
-  {
-   "type": "vless",
-   "tag": "意大利01",
-   "server": "45.137.201.93",
-   "server_port": 443,
-   "uuid": "06285b43-b428-4512-9e49-715154406d4a",
-   "tls": {
-    "enabled": true,
-    "server_name": "bl3-mwscloud.msemse.ru",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "firefox"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "yZuRk-wlaVq72CKdr_z9L33HUE2zNYJxjX0GfvwlJwM",
-     "short_id": "bf1e9d96359b4450"
-    }
-   },
-   "flow": "xtls-rprx-vision",
-   "_source": "ermaozi",
-   "_region": "意大利",
-   "_latency_ms": 287,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 88,
-   "_tcp_ms": 143,
-   "_handshake_ms": 287
+   "_handshake_ms": 127
   },
   {
    "type": "hysteria2",
-   "tag": "加拿大02",
+   "tag": "加拿大01",
    "server": "66.70.179.198",
    "server_port": 8444,
    "password": "capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl",
@@ -217,17 +159,17 @@
     "type": "salamander",
     "password": "KCxd7iT2uwrrWvLM"
    },
-   "_source": "peasoft",
+   "_source": "ermaozi",
    "_region": "加拿大",
-   "_latency_ms": 126,
+   "_latency_ms": 129,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 88,
    "_tcp_ms": -1,
-   "_handshake_ms": 126
+   "_handshake_ms": 129
   },
   {
-   "tag": "日本04",
+   "tag": "日本05",
    "server": "129.225.181.46",
    "server_port": 8443,
    "type": "hysteria2",
@@ -239,15 +181,15 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 284,
+   "_latency_ms": 262,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 87,
    "_tcp_ms": -1,
-   "_handshake_ms": 284
+   "_handshake_ms": 262
   },
   {
-   "tag": "日本05",
+   "tag": "日本06",
    "server": "129.225.181.46",
    "server_port": 8443,
    "type": "hysteria2",
@@ -258,15 +200,15 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 275,
+   "_latency_ms": 263,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 87,
    "_tcp_ms": -1,
-   "_handshake_ms": 275
+   "_handshake_ms": 263
   },
   {
-   "tag": "日本06",
+   "tag": "日本07",
    "server": "129.225.181.46",
    "server_port": 8443,
    "type": "hysteria2",
@@ -278,56 +220,309 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 273,
+   "_latency_ms": 266,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 87,
    "_tcp_ms": -1,
-   "_handshake_ms": 273
-  },
-  {
-   "tag": "美国02",
-   "server": "179.254.94.184",
-   "server_port": 8443,
-   "type": "hysteria2",
-   "password": "0b396097d052915ef304b40d2bda6a2d",
-   "tls": {
-    "enabled": true,
-    "server_name": "www.bing.com",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "美国",
-   "_latency_ms": 137,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 87,
-   "_tcp_ms": -1,
-   "_handshake_ms": 137
+   "_handshake_ms": 266
   },
   {
    "type": "vless",
-   "tag": "瑞典01",
-   "server": "185.229.221.61",
+   "tag": "英国01",
+   "server": "151.243.137.69",
    "server_port": 443,
-   "uuid": "109bf263-84ae-4383-a535-9aa3afc41fea",
+   "uuid": "93cd0a98-d0f4-4d4b-87af-e026bdf3d131",
    "tls": {
     "enabled": true,
-    "server_name": "app.mediarice.com",
+    "server_name": "www.ubuntu.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "N4ym-y5_K6P6Uza5pW9G7EORhpWce4glDJ_T4uI72BI",
+     "short_id": "6e2db02bd362b772"
+    }
+   },
+   "flow": "xtls-rprx-vision",
+   "_source": "free-nodes",
+   "_region": "英国",
+   "_latency_ms": 327,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 87,
+   "_tcp_ms": 156,
+   "_handshake_ms": 327
+  },
+  {
+   "type": "hysteria2",
+   "tag": "英国02",
+   "server": "66.70.179.198",
+   "server_port": 8445,
+   "password": "capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl",
+   "tls": {
+    "enabled": true,
+    "server_name": "vpn.local",
+    "insecure": true
+   },
+   "obfs": {
+    "type": "salamander",
+    "password": "KCxd7iT2uwrrWvLM"
+   },
+   "_source": "free-nodes",
+   "_region": "英国",
+   "_latency_ms": 133,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 87,
+   "_tcp_ms": -1,
+   "_handshake_ms": 133
+  },
+  {
+   "tag": "日本08",
+   "server": "8.209.253.145",
+   "server_port": 16888,
+   "type": "hysteria2",
+   "password": "Qgzr9bt3Mk1I7JBPePZa1Q==",
+   "tls": {
+    "enabled": true,
+    "server_name": "8.209.253.145",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "日本",
+   "_latency_ms": 256,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 87,
+   "_tcp_ms": -1,
+   "_handshake_ms": 256
+  },
+  {
+   "type": "vless",
+   "tag": "波兰01",
+   "server": "plcdn-a1.msemse.ru",
+   "server_port": 443,
+   "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+   "tls": {
+    "enabled": true,
+    "server_name": "plcdn-a1.msemse.ru",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "firefox"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA",
+     "short_id": "58b281371fb21d07"
+    }
+   },
+   "flow": "xtls-rprx-vision",
+   "_source": "ermaozi",
+   "_region": "波兰",
+   "_latency_ms": 312,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 87,
+   "_tcp_ms": 294,
+   "_handshake_ms": 312
+  },
+  {
+   "type": "vless",
+   "tag": "波兰02",
+   "server": "151.115.96.109",
+   "server_port": 7890,
+   "uuid": "859b7d71-a9fc-4234-8e03-42eb876a170a",
+   "tls": {
+    "enabled": true,
+    "server_name": "autha.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "jGmjU0vrRXCnIwn0rVatYKf5ihWZhMvqidp2ceY1QAM",
+     "short_id": "8c01e365"
+    }
+   },
+   "flow": "xtls-rprx-vision",
+   "_source": "ermaozi",
+   "_region": "波兰",
+   "_latency_ms": 333,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 86,
+   "_tcp_ms": 158,
+   "_handshake_ms": 333
+  },
+  {
+   "tag": "新加坡01",
+   "server": "45.135.228.80",
+   "server_port": 443,
+   "type": "trojan",
+   "password": "UX82473651",
+   "tls": {
+    "enabled": true,
+    "server_name": "faithful-lemming.otter826.click",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "新加坡",
+   "_latency_ms": 378,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 86,
+   "_tcp_ms": 182,
+   "_handshake_ms": 378
+  },
+  {
+   "type": "vless",
+   "tag": "波兰03",
+   "server": "151.115.90.20",
+   "server_port": 7362,
+   "uuid": "859b7d71-a9fc-4234-8e03-42eb876a170a",
+   "tls": {
+    "enabled": true,
+    "server_name": "sitvh.info",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "jGmjU0vrRXCnIwn0rVatYKf5ihWZhMvqidp2ceY1QAM",
+     "short_id": "8c01e365"
+    }
+   },
+   "flow": "xtls-rprx-vision",
+   "_source": "ermaozi",
+   "_region": "波兰",
+   "_latency_ms": 377,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 85,
+   "_tcp_ms": 163,
+   "_handshake_ms": 377
+  },
+  {
+   "tag": "香港01",
+   "server": "152.32.254.68",
+   "server_port": 5010,
+   "type": "hysteria2",
+   "password": "eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ",
+   "tls": {
+    "enabled": true,
+    "insecure": true
+   },
+   "obfs": {
+    "type": "salamander",
+    "password": "7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9"
+   },
+   "_source": "leidahub",
+   "_region": "香港",
+   "_latency_ms": 339,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 85,
+   "_tcp_ms": -1,
+   "_handshake_ms": 339
+  },
+  {
+   "tag": "香港02",
+   "server": "152.32.254.68",
+   "server_port": 5010,
+   "type": "hysteria2",
+   "password": "eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ",
+   "tls": {
+    "enabled": true,
+    "server_name": "127.0.0.1",
+    "insecure": true
+   },
+   "obfs": {
+    "type": "salamander",
+    "password": "7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9"
+   },
+   "_source": "leidahub",
+   "_region": "香港",
+   "_latency_ms": 339,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 85,
+   "_tcp_ms": -1,
+   "_handshake_ms": 339
+  },
+  {
+   "tag": "香港03",
+   "server": "152.32.254.68",
+   "server_port": 5010,
+   "type": "hysteria2",
+   "password": "eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ",
+   "tls": {
+    "enabled": true,
+    "server_name": "152.32.254.68",
+    "insecure": true
+   },
+   "obfs": {
+    "type": "salamander",
+    "password": "7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9"
+   },
+   "_source": "leidahub",
+   "_region": "香港",
+   "_latency_ms": 338,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 85,
+   "_tcp_ms": -1,
+   "_handshake_ms": 338
+  },
+  {
+   "tag": "美国02",
+   "server": "198.98.53.130",
+   "server_port": 443,
+   "type": "shadowsocks",
+   "method": "chacha20-ietf-poly1305",
+   "password": "eDfN7SODQceIOmIAbtJJtK",
+   "_source": "leidahub",
+   "_region": "美国",
+   "_latency_ms": 95,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 85,
+   "_tcp_ms": 40,
+   "_handshake_ms": 95
+  },
+  {
+   "type": "vless",
+   "tag": "英国03",
+   "server": "31.76.104.19",
+   "server_port": 2083,
+   "uuid": "c41d4411-a8d7-4ac4-83ed-4f0398f171ed",
+   "tls": {
+    "enabled": true,
+    "server_name": "onecloudstream.com",
     "utls": {
      "enabled": true,
      "fingerprint": "firefox"
     }
    },
-   "flow": "xtls-rprx-vision",
-   "_source": "ermaozi",
-   "_region": "瑞典",
-   "_latency_ms": 272,
+   "transport": {
+    "type": "ws",
+    "path": "/vless-ws",
+    "headers": {
+     "Host": "onecloudstream.com"
+    }
+   },
+   "_source": "free-nodes",
+   "_region": "英国",
+   "_latency_ms": 326,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 86,
-   "_tcp_ms": 136,
-   "_handshake_ms": 272
+   "_score": 85,
+   "_tcp_ms": 156,
+   "_handshake_ms": 326
   },
   {
    "tag": "美国03",
@@ -338,264 +533,15 @@
    "password": "6yzcGxLalx0T",
    "_source": "leidahub",
    "_region": "美国",
-   "_latency_ms": 85,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 85,
-   "_tcp_ms": 11,
-   "_handshake_ms": 85
-  },
-  {
-   "type": "vless",
-   "tag": "未知01",
-   "server": "130.94.104.132",
-   "server_port": 443,
-   "uuid": "8380a294-f800-4fa1-aa02-fdaaf1e60316",
-   "tls": {
-    "enabled": true,
-    "server_name": "www.ubuntu.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "H_NDltkkoiXHN7v6zYSlt3lCIUetCY_Bxx9V3Saf83s",
-     "short_id": "fc3c7dcee5b06c3b"
-    }
-   },
-   "flow": "xtls-rprx-vision",
-   "_source": "ermaozi",
-   "_region": "未知",
-   "_latency_ms": 279,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 85,
-   "_tcp_ms": 132,
-   "_handshake_ms": 279
-  },
-  {
-   "tag": "美国04",
-   "server": "138.197.89.234",
-   "server_port": 28960,
-   "type": "shadowsocks",
-   "method": "chacha20-ietf-poly1305",
-   "password": "DZRy4Q3QH0jUGfKFl2jDCZ",
-   "_source": "leidahub",
-   "_region": "美国",
-   "_latency_ms": 91,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 85,
-   "_tcp_ms": 41,
-   "_handshake_ms": 91
-  },
-  {
-   "tag": "美国05",
-   "server": "15.204.246.108",
-   "server_port": 8881,
-   "type": "shadowsocks",
-   "method": "aes-256-gcm",
-   "password": "kDWvXYZoTBcGkC4",
-   "_source": "leidahub",
-   "_region": "美国",
-   "_latency_ms": 88,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 85,
-   "_tcp_ms": 38,
-   "_handshake_ms": 88
-  },
-  {
-   "tag": "美国06",
-   "server": "15.204.247.244",
-   "server_port": 4444,
-   "type": "shadowsocks",
-   "method": "aes-256-gcm",
-   "password": "pKEW8JPByTVTLtM",
-   "_source": "leidahub",
-   "_region": "美国",
-   "_latency_ms": 92,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 85,
-   "_tcp_ms": 66,
-   "_handshake_ms": 92
-  },
-  {
-   "tag": "新加坡01",
-   "server": "45.135.228.80",
-   "server_port": 443,
-   "type": "trojan",
-   "password": "UX82473651",
-   "tls": {
-    "enabled": true,
-    "server_name": "faithful-lemming.otter826.click"
-   },
-   "_source": "leidahub",
-   "_region": "新加坡",
-   "_latency_ms": 397,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 85,
-   "_tcp_ms": 192,
-   "_handshake_ms": 397
-  },
-  {
-   "tag": "荷兰02",
-   "server": "171.22.183.158",
-   "server_port": 42848,
-   "type": "hysteria2",
-   "password": "04920673-035c-410d-94e4-5b1469d3fb6f",
-   "tls": {
-    "enabled": true,
-    "server_name": "171.22.183.158",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "荷兰",
-   "_latency_ms": 237,
+   "_latency_ms": 117,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 84,
-   "_tcp_ms": -1,
-   "_handshake_ms": 237
+   "_tcp_ms": 24,
+   "_handshake_ms": 117
   },
   {
-   "tag": "香港01",
-   "server": "202.146.222.29",
-   "server_port": 443,
-   "type": "hysteria2",
-   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
-   "tls": {
-    "enabled": true,
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "香港",
-   "_latency_ms": 381,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 84,
-   "_tcp_ms": -1,
-   "_handshake_ms": 381
-  },
-  {
-   "type": "hysteria2",
-   "tag": "未知02",
-   "server": "23.82.99.162",
-   "server_port": 2443,
-   "password": "b652305a-0c63-4527-8cb3-0ea582076124",
-   "tls": {
-    "enabled": true,
-    "server_name": "dal3.freeguard.org",
-    "insecure": true
-   },
-   "_source": "ermaozi",
-   "_region": "未知",
-   "_latency_ms": 127,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 84,
-   "_tcp_ms": -1,
-   "_handshake_ms": 127
-  },
-  {
-   "type": "hysteria2",
-   "tag": "未知03",
-   "server": "51.81.87.73",
-   "server_port": 2443,
-   "password": "b652305a-0c63-4527-8cb3-0ea582076124",
-   "tls": {
-    "enabled": true,
-    "server_name": "rs6.freeguard.org"
-   },
-   "_source": "ermaozi",
-   "_region": "未知",
-   "_latency_ms": 104,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 84,
-   "_tcp_ms": -1,
-   "_handshake_ms": 104
-  },
-  {
-   "tag": "法国01",
-   "server": "62.210.7.139",
-   "server_port": 60111,
-   "type": "hysteria2",
-   "password": "github.com/Alvin9999-newpac/fanqiang",
-   "tls": {
-    "enabled": true,
-    "server_name": "bing.com",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "法国",
-   "_latency_ms": 252,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 84,
-   "_tcp_ms": -1,
-   "_handshake_ms": 252
-  },
-  {
-   "tag": "美国07",
-   "server": "108.181.133.138",
-   "server_port": 443,
-   "type": "shadowsocks",
-   "method": "chacha20-ietf-poly1305",
-   "password": "H12pAAJYL",
-   "_source": "leidahub",
-   "_region": "美国",
-   "_latency_ms": 148,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": 40,
-   "_handshake_ms": 148
-  },
-  {
-   "tag": "韩国01",
-   "server": "132.226.226.189",
-   "server_port": 50160,
-   "type": "hysteria2",
-   "password": "1671a252e2a97dc2bda4e515475931da",
-   "tls": {
-    "enabled": true,
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "韩国",
-   "_latency_ms": 364,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": -1,
-   "_handshake_ms": 364
-  },
-  {
-   "tag": "韩国02",
-   "server": "132.226.226.189",
-   "server_port": 50160,
-   "type": "hysteria2",
-   "password": "1671a252e2a97dc2bda4e515475931da",
-   "tls": {
-    "enabled": true,
-    "server_name": "www.bing.com",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "韩国",
-   "_latency_ms": 366,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": -1,
-   "_handshake_ms": 366
-  },
-  {
-   "tag": "日本07",
+   "tag": "日本09",
    "server": "149.88.103.207",
    "server_port": 19999,
    "type": "shadowsocks",
@@ -603,55 +549,102 @@
    "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 261,
+   "_latency_ms": 247,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": 149,
-   "_handshake_ms": 261
+   "_score": 84,
+   "_tcp_ms": 119,
+   "_handshake_ms": 247
   },
   {
-   "tag": "香港02",
-   "server": "202.146.222.29",
+   "tag": "美国04",
+   "server": "173.244.56.6",
    "server_port": 443,
-   "type": "hysteria2",
-   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
-   "tls": {
-    "enabled": true,
-    "server_name": "off",
-    "insecure": true
-   },
+   "type": "shadowsocks",
+   "method": "aes-128-gcm",
+   "password": "shadowsocks",
    "_source": "leidahub",
-   "_region": "香港",
-   "_latency_ms": 396,
+   "_region": "美国",
+   "_latency_ms": 118,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": -1,
-   "_handshake_ms": 396
+   "_score": 84,
+   "_tcp_ms": 35,
+   "_handshake_ms": 118
   },
   {
-   "tag": "香港03",
-   "server": "202.146.222.29",
+   "tag": "美国05",
+   "server": "173.244.56.9",
    "server_port": 443,
-   "type": "hysteria2",
-   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
-   "tls": {
-    "enabled": true,
-    "server_name": "httpst.mewangcai2",
-    "insecure": true
-   },
+   "type": "shadowsocks",
+   "method": "aes-128-gcm",
+   "password": "shadowsocks",
    "_source": "leidahub",
-   "_region": "香港",
-   "_latency_ms": 396,
+   "_region": "美国",
+   "_latency_ms": 114,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": -1,
-   "_handshake_ms": 396
+   "_score": 84,
+   "_tcp_ms": 35,
+   "_handshake_ms": 114
   },
   {
    "tag": "香港04",
+   "server": "192.253.229.199",
+   "server_port": 443,
+   "type": "hysteria2",
+   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+   "tls": {
+    "enabled": true,
+    "server_name": "vpn-hk-004.fastervpn.world",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "香港",
+   "_latency_ms": 368,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": -1,
+   "_handshake_ms": 368
+  },
+  {
+   "tag": "美国06",
+   "server": "198.247.124.187",
+   "server_port": 23456,
+   "type": "hysteria2",
+   "password": "dongtaiwang.com",
+   "tls": {
+    "enabled": true,
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "美国",
+   "_latency_ms": 244,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": -1,
+   "_handshake_ms": 244
+  },
+  {
+   "tag": "美国07",
+   "server": "200.102.179.179",
+   "server_port": 8388,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "itzvpn@321",
+   "_source": "leidahub",
+   "_region": "美国",
+   "_latency_ms": 110,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": 49,
+   "_handshake_ms": 110
+  },
+  {
+   "tag": "香港05",
    "server": "202.146.222.29",
    "server_port": 443,
    "type": "hysteria2",
@@ -663,32 +656,12 @@
    },
    "_source": "leidahub",
    "_region": "香港",
-   "_latency_ms": 389,
+   "_latency_ms": 377,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
+   "_score": 84,
    "_tcp_ms": -1,
-   "_handshake_ms": 389
-  },
-  {
-   "tag": "香港05",
-   "server": "202.146.222.29",
-   "server_port": 443,
-   "type": "hysteria2",
-   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
-   "tls": {
-    "enabled": true,
-    "server_name": "202.146.222.29",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "香港",
-   "_latency_ms": 386,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": -1,
-   "_handshake_ms": 386
+   "_handshake_ms": 377
   },
   {
    "tag": "香港06",
@@ -698,20 +671,39 @@
    "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
    "tls": {
     "enabled": true,
-    "server_name": "google.com",
     "insecure": true
    },
    "_source": "leidahub",
    "_region": "香港",
-   "_latency_ms": 390,
+   "_latency_ms": 367,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
+   "_score": 84,
    "_tcp_ms": -1,
-   "_handshake_ms": 390
+   "_handshake_ms": 367
   },
   {
    "tag": "香港07",
+   "server": "202.146.222.29",
+   "server_port": 443,
+   "type": "hysteria2",
+   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+   "tls": {
+    "enabled": true,
+    "server_name": "whatsapp.com",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "香港",
+   "_latency_ms": 365,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": -1,
+   "_handshake_ms": 365
+  },
+  {
+   "tag": "香港08",
    "server": "202.146.222.29",
    "server_port": 443,
    "type": "hysteria2",
@@ -723,112 +715,91 @@
    },
    "_source": "leidahub",
    "_region": "香港",
-   "_latency_ms": 411,
+   "_latency_ms": 377,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
+   "_score": 84,
    "_tcp_ms": -1,
-   "_handshake_ms": 411
-  },
-  {
-   "tag": "香港08",
-   "server": "24.233.8.109",
-   "server_port": 443,
-   "type": "hysteria2",
-   "password": "8294f130408299df8cab08c80bf6f819",
-   "tls": {
-    "enabled": true,
-    "server_name": "www.bing.com",
-    "insecure": true
-   },
-   "obfs": {
-    "type": "salamander",
-    "password": "c8827ab99e316c5bd414e21afa915ddf"
-   },
-   "_source": "leidahub",
-   "_region": "香港",
-   "_latency_ms": 384,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": -1,
-   "_handshake_ms": 384
+   "_handshake_ms": 377
   },
   {
    "tag": "香港09",
-   "server": "31.57.248.176",
-   "server_port": 50160,
-   "type": "hysteria2",
-   "password": "b0917015b656b3dd2286b5633af0c5c1",
-   "tls": {
-    "enabled": true,
-    "server_name": "31.57.248.176",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "香港",
-   "_latency_ms": 393,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": -1,
-   "_handshake_ms": 393
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "日本08",
-   "server": "43.130.226.85",
+   "server": "202.146.222.29",
    "server_port": 443,
-   "method": "aes-256-gcm",
-   "password": "Asd1234567@",
-   "_source": "ermaozi",
-   "_region": "日本",
-   "_latency_ms": 272,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": 126,
-   "_handshake_ms": 272
-  },
-  {
-   "tag": "法国02",
-   "server": "62.210.7.139",
-   "server_port": 60111,
    "type": "hysteria2",
-   "password": "github.com/Alvin9999-newpac/fanqiang",
+   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
    "tls": {
     "enabled": true,
     "server_name": "www.bing.com",
     "insecure": true
    },
    "_source": "leidahub",
-   "_region": "法国",
-   "_latency_ms": 261,
+   "_region": "香港",
+   "_latency_ms": 375,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
+   "_score": 84,
    "_tcp_ms": -1,
-   "_handshake_ms": 261
+   "_handshake_ms": 375
   },
   {
-   "tag": "法国03",
-   "server": "62.210.7.139",
-   "server_port": 60111,
+   "tag": "香港10",
+   "server": "202.146.222.29",
+   "server_port": 443,
    "type": "hysteria2",
-   "password": "github.com/Alvin9999-newpac/fanqiang",
+   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
    "tls": {
     "enabled": true,
-    "server_name": "css.rbxcdn.com",
+    "server_name": "202.146.222.29",
     "insecure": true
    },
    "_source": "leidahub",
-   "_region": "法国",
-   "_latency_ms": 256,
+   "_region": "香港",
+   "_latency_ms": 367,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
+   "_score": 84,
    "_tcp_ms": -1,
-   "_handshake_ms": 256
+   "_handshake_ms": 367
+  },
+  {
+   "type": "hysteria2",
+   "tag": "未知01",
+   "server": "23.82.99.162",
+   "server_port": 2443,
+   "password": "b652305a-0c63-4527-8cb3-0ea582076124",
+   "tls": {
+    "enabled": true,
+    "server_name": "dal3.freeguard.org",
+    "insecure": true
+   },
+   "_source": "ermaozi",
+   "_region": "未知",
+   "_latency_ms": 109,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": -1,
+   "_handshake_ms": 109
+  },
+  {
+   "type": "hysteria2",
+   "tag": "未知02",
+   "server": "51.81.87.73",
+   "server_port": 2443,
+   "password": "b652305a-0c63-4527-8cb3-0ea582076124",
+   "tls": {
+    "enabled": true,
+    "server_name": "rs6.freeguard.org"
+   },
+   "_source": "ermaozi",
+   "_region": "未知",
+   "_latency_ms": 105,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": -1,
+   "_handshake_ms": 105
   },
   {
    "tag": "新加坡02",
@@ -847,12 +818,12 @@
    },
    "_source": "leidahub",
    "_region": "新加坡",
-   "_latency_ms": 401,
+   "_latency_ms": 379,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
+   "_score": 84,
    "_tcp_ms": -1,
-   "_handshake_ms": 401
+   "_handshake_ms": 379
   },
   {
    "tag": "美国08",
@@ -863,12 +834,277 @@
    "password": "DGjtV63aPW3E",
    "_source": "leidahub",
    "_region": "美国",
-   "_latency_ms": 153,
+   "_latency_ms": 116,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": 25,
+   "_handshake_ms": 116
+  },
+  {
+   "type": "vless",
+   "tag": "香港11",
+   "server": "8.210.92.38",
+   "server_port": 443,
+   "uuid": "4fc9dc3d-0d57-49e7-9bc0-e323165241bf",
+   "tls": {
+    "enabled": true,
+    "server_name": "www.ebay.com",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA",
+     "short_id": "d78318845237d9a9"
+    }
+   },
+   "flow": "xtls-rprx-vision",
+   "_source": "ermaozi",
+   "_region": "香港",
+   "_latency_ms": 543,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": 160,
+   "_handshake_ms": 543
+  },
+  {
+   "type": "vless",
+   "tag": "瑞典01",
+   "server": "82.41.162.192",
+   "server_port": 443,
+   "uuid": "2fdf0aa3-2133-471b-a20e-c1abcf3fee74",
+   "tls": {
+    "enabled": true,
+    "server_name": "ad3b88t.se5.h1clayd.shop",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "firefox"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "9sETnOcz2p5pbH57mEmUWYbW6iKx9efc9ScWZjhBLgM",
+     "short_id": "72970fffa25bc747"
+    }
+   },
+   "flow": "xtls-rprx-vision",
+   "_source": "ermaozi",
+   "_region": "瑞典",
+   "_latency_ms": 402,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 84,
+   "_tcp_ms": 143,
+   "_handshake_ms": 402
+  },
+  {
+   "tag": "荷兰01",
+   "server": "171.22.183.158",
+   "server_port": 42848,
+   "type": "hysteria2",
+   "password": "04920673-035c-410d-94e4-5b1469d3fb6f",
+   "tls": {
+    "enabled": true,
+    "server_name": "171.22.183.158",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "荷兰",
+   "_latency_ms": 274,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 83,
-   "_tcp_ms": 74,
-   "_handshake_ms": 153
+   "_tcp_ms": -1,
+   "_handshake_ms": 274
+  },
+  {
+   "type": "hysteria2",
+   "tag": "荷兰02",
+   "server": "172.233.38.94",
+   "server_port": 47751,
+   "password": "kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU",
+   "tls": {
+    "enabled": true,
+    "server_name": "api.push.apple.com",
+    "insecure": true
+   },
+   "obfs": {
+    "type": "salamander",
+    "password": "wyoOcudctAvHXATWFq6_2dNYgOD3htWY"
+   },
+   "_source": "peasoft",
+   "_region": "荷兰",
+   "_latency_ms": 272,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": -1,
+   "_handshake_ms": 272
+  },
+  {
+   "type": "hysteria2",
+   "tag": "荷兰03",
+   "server": "172.235.164.147",
+   "server_port": 47751,
+   "password": "kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU",
+   "tls": {
+    "enabled": true,
+    "server_name": "api.push.apple.com",
+    "insecure": true
+   },
+   "obfs": {
+    "type": "salamander",
+    "password": "wyoOcudctAvHXATWFq6_2dNYgOD3htWY"
+   },
+   "_source": "peasoft",
+   "_region": "荷兰",
+   "_latency_ms": 264,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": -1,
+   "_handshake_ms": 264
+  },
+  {
+   "type": "hysteria2",
+   "tag": "荷兰04",
+   "server": "172.239.240.66",
+   "server_port": 47751,
+   "password": "kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU",
+   "tls": {
+    "enabled": true,
+    "server_name": "api.push.apple.com",
+    "insecure": true
+   },
+   "obfs": {
+    "type": "salamander",
+    "password": "wyoOcudctAvHXATWFq6_2dNYgOD3htWY"
+   },
+   "_source": "peasoft",
+   "_region": "荷兰",
+   "_latency_ms": 284,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": -1,
+   "_handshake_ms": 284
+  },
+  {
+   "tag": "香港12",
+   "server": "202.146.222.29",
+   "server_port": 443,
+   "type": "hysteria2",
+   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+   "tls": {
+    "enabled": true,
+    "server_name": "google.com",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "香港",
+   "_latency_ms": 404,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": -1,
+   "_handshake_ms": 404
+  },
+  {
+   "tag": "荷兰05",
+   "server": "50.7.38.243",
+   "server_port": 443,
+   "type": "hysteria2",
+   "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+   "tls": {
+    "enabled": true,
+    "server_name": "promo.betust.net"
+   },
+   "_source": "leidahub",
+   "_region": "荷兰",
+   "_latency_ms": 267,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": -1,
+   "_handshake_ms": 267
+  },
+  {
+   "tag": "法国01",
+   "server": "62.210.7.139",
+   "server_port": 60111,
+   "type": "hysteria2",
+   "password": "github.com/Alvin9999-newpac/fanqiang",
+   "tls": {
+    "enabled": true,
+    "server_name": "css.rbxcdn.com",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "法国",
+   "_latency_ms": 283,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": -1,
+   "_handshake_ms": 283
+  },
+  {
+   "tag": "法国02",
+   "server": "62.210.7.139",
+   "server_port": 60111,
+   "type": "hysteria2",
+   "password": "github.com/Alvin9999-newpac/fanqiang",
+   "tls": {
+    "enabled": true,
+    "server_name": "62.210.7.139",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "法国",
+   "_latency_ms": 280,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": -1,
+   "_handshake_ms": 280
+  },
+  {
+   "tag": "日本10",
+   "server": "82.47.148.18",
+   "server_port": 19999,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "_source": "leidahub",
+   "_region": "日本",
+   "_latency_ms": 268,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": 130,
+   "_handshake_ms": 268
+  },
+  {
+   "tag": "荷兰06",
+   "server": "promo.betust.net",
+   "server_port": 443,
+   "type": "hysteria2",
+   "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+   "tls": {
+    "enabled": true,
+    "server_name": "127.0.0.1",
+    "insecure": true
+   },
+   "_source": "leidahub",
+   "_region": "荷兰",
+   "_latency_ms": 261,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 83,
+   "_tcp_ms": -1,
+   "_handshake_ms": 261
   },
   {
    "type": "vless",
@@ -887,32 +1123,57 @@
    "flow": "xtls-rprx-vision",
    "_source": "ermaozi",
    "_region": "瑞典",
-   "_latency_ms": 363,
+   "_latency_ms": 355,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 83,
-   "_tcp_ms": 186,
-   "_handshake_ms": 363
+   "_tcp_ms": 206,
+   "_handshake_ms": 355
   },
   {
-   "tag": "香港10",
-   "server": "vpn-hk-004.fastervpn.world",
-   "server_port": 443,
-   "type": "hysteria2",
-   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
-   "tls": {
-    "enabled": true,
-    "server_name": "vpn-hk-004.fastervpn.world",
-    "insecure": true
-   },
+   "tag": "日本11",
+   "server": "163.8.44.18",
+   "server_port": 19999,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
    "_source": "leidahub",
-   "_region": "香港",
-   "_latency_ms": 399,
+   "_region": "日本",
+   "_latency_ms": 302,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 83,
-   "_tcp_ms": -1,
-   "_handshake_ms": 399
+   "_score": 82,
+   "_tcp_ms": 144,
+   "_handshake_ms": 302
+  },
+  {
+   "type": "vless",
+   "tag": "德国01",
+   "server": "starling.antiviruses.cc",
+   "server_port": 443,
+   "uuid": "9079c417-1540-4e4f-b405-e63aa4df7842",
+   "tls": {
+    "enabled": true,
+    "server_name": "starling.antiviruses.cc",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "firefox"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "JAnDjHKuc2biWdqqXD9nPtARVsR2oJ8DgqpTljhcfUM",
+     "short_id": "5483a67ef2a63f1a"
+    }
+   },
+   "flow": "xtls-rprx-vision",
+   "_source": "ermaozi",
+   "_region": "德国",
+   "_latency_ms": 434,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 82,
+   "_tcp_ms": 292,
+   "_handshake_ms": 434
   },
   {
    "type": "vless",
@@ -929,128 +1190,45 @@
    },
    "_source": "ermaozi",
    "_region": "美国",
-   "_latency_ms": 109,
+   "_latency_ms": 141,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": 29,
-   "_handshake_ms": 109
-  },
-  {
-   "tag": "韩国03",
-   "server": "132.226.226.189",
-   "server_port": 50160,
-   "type": "hysteria2",
-   "password": "1671a252e2a97dc2bda4e515475931da",
-   "tls": {
-    "enabled": true,
-    "server_name": "132.226.226.189",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "韩国",
-   "_latency_ms": 397,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": -1,
-   "_handshake_ms": 397
-  },
-  {
-   "tag": "韩国04",
-   "server": "132.226.226.189",
-   "server_port": 50160,
-   "type": "hysteria2",
-   "password": "1671a252e2a97dc2bda4e515475931da",
-   "tls": {
-    "enabled": true,
-    "server_name": "off",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "韩国",
-   "_latency_ms": 397,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": -1,
-   "_handshake_ms": 397
-  },
-  {
-   "tag": "加拿大03",
-   "server": "134.195.198.163",
-   "server_port": 443,
-   "type": "shadowsocks",
-   "method": "chacha20-ietf-poly1305",
-   "password": "PmCqK98WqhSC",
-   "_source": "leidahub",
-   "_region": "加拿大",
-   "_latency_ms": 161,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": 50,
-   "_handshake_ms": 161
-  },
-  {
-   "tag": "新加坡03",
-   "server": "138.2.73.238",
-   "server_port": 50160,
-   "type": "hysteria2",
-   "password": "f87376e17da040ed04c9665ce8972930",
-   "tls": {
-    "enabled": true,
-    "server_name": "www.bing.com",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "新加坡",
-   "_latency_ms": 423,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": -1,
-   "_handshake_ms": 423
-  },
-  {
-   "tag": "新加坡04",
-   "server": "138.2.73.238",
-   "server_port": 50160,
-   "type": "hysteria2",
-   "password": "f87376e17da040ed04c9665ce8972930",
-   "tls": {
-    "enabled": true,
-    "server_name": "off",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "新加坡",
-   "_latency_ms": 421,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": -1,
-   "_handshake_ms": 421
-  },
-  {
-   "tag": "日本09",
-   "server": "163.8.44.18",
-   "server_port": 19999,
-   "type": "shadowsocks",
-   "method": "aes-256-gcm",
-   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-   "_source": "leidahub",
-   "_region": "日本",
-   "_latency_ms": 304,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": 148,
-   "_handshake_ms": 304
+   "_score": 81,
+   "_tcp_ms": 38,
+   "_handshake_ms": 141
   },
   {
    "type": "vless",
-   "tag": "英国01",
+   "tag": "德国02",
+   "server": "144.31.150.19",
+   "server_port": 443,
+   "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+   "tls": {
+    "enabled": true,
+    "server_name": "fi-outgress.cdn.msemse.ru",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww",
+     "short_id": "56cf3d9448b626bf"
+    }
+   },
+   "flow": "xtls-rprx-vision",
+   "_source": "ermaozi",
+   "_region": "德国",
+   "_latency_ms": 452,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 81,
+   "_tcp_ms": 156,
+   "_handshake_ms": 452
+  },
+  {
+   "type": "vless",
+   "tag": "俄罗斯01",
    "server": "201.24.113.15",
    "server_port": 7443,
    "uuid": "69d4ab17-6127-4dd2-a5da-b583f29c1993",
@@ -1070,52 +1248,72 @@
     }
    },
    "_source": "ermaozi",
-   "_region": "英国",
-   "_latency_ms": 425,
+   "_region": "俄罗斯",
+   "_latency_ms": 442,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": 159,
-   "_handshake_ms": 425
+   "_score": 81,
+   "_tcp_ms": 158,
+   "_handshake_ms": 442
   },
   {
-   "tag": "香港11",
-   "server": "202.146.222.29",
-   "server_port": 443,
-   "type": "hysteria2",
-   "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+   "type": "vless",
+   "tag": "芬兰01",
+   "server": "s.vnexjet.ir",
+   "server_port": 9443,
+   "uuid": "VnexVpn",
    "tls": {
     "enabled": true,
-    "server_name": "speedtest.tinkoff.ru",
-    "insecure": true
+    "server_name": "s.vnexjet.ir",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    }
    },
-   "_source": "leidahub",
-   "_region": "香港",
-   "_latency_ms": 417,
+   "_source": "ermaozi",
+   "_region": "芬兰",
+   "_latency_ms": 431,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 82,
-   "_tcp_ms": -1,
-   "_handshake_ms": 417
+   "_score": 81,
+   "_tcp_ms": 408,
+   "_handshake_ms": 431
   },
   {
-   "tag": "日本10",
-   "server": "136.176.200.18",
-   "server_port": 19999,
-   "type": "shadowsocks",
-   "method": "aes-256-gcm",
-   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-   "_source": "leidahub",
-   "_region": "日本",
-   "_latency_ms": 371,
+   "type": "vless",
+   "tag": "德国03",
+   "server": "104.21.46.87",
+   "server_port": 443,
+   "uuid": "1bcc3093-5dc5-45a1-becc-4bf133cb1267",
+   "tls": {
+    "enabled": true,
+    "server_name": "lunex.zonexbest.xyz",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "chrome"
+    },
+    "alpn": [
+     "h3"
+    ]
+   },
+   "transport": {
+    "type": "ws",
+    "path": "/Lunex",
+    "headers": {
+     "Host": "lunex.zonexbest.xyz"
+    }
+   },
+   "_source": "ermaozi",
+   "_region": "德国",
+   "_latency_ms": 434,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 80,
-   "_tcp_ms": 130,
-   "_handshake_ms": 371
+   "_tcp_ms": 18,
+   "_handshake_ms": 434
   },
   {
-   "tag": "日本11",
+   "tag": "日本12",
    "server": "136.176.200.9",
    "server_port": 19999,
    "type": "shadowsocks",
@@ -1123,158 +1321,93 @@
    "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 369,
+   "_latency_ms": 367,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 80,
-   "_tcp_ms": 130,
-   "_handshake_ms": 369
+   "_tcp_ms": 132,
+   "_handshake_ms": 367
   },
   {
-   "type": "shadowsocks",
-   "tag": "法国04",
-   "server": "54.36.209.221",
-   "server_port": 22,
-   "method": "chacha20-ietf-poly1305",
-   "password": "rvwD6ST56X0IqCVxinkkz7",
+   "type": "vless",
+   "tag": "波兰04",
+   "server": "177.202.71.170",
+   "server_port": 443,
+   "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+   "tls": {
+    "enabled": true,
+    "server_name": "plcdn-a1.msemse.ru",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "firefox"
+    },
+    "reality": {
+     "enabled": true,
+     "public_key": "0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA",
+     "short_id": "58b281371fb21d07"
+    }
+   },
+   "flow": "xtls-rprx-vision",
    "_source": "ermaozi",
-   "_region": "法国",
-   "_latency_ms": 253,
+   "_region": "波兰",
+   "_latency_ms": 528,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 80,
-   "_tcp_ms": 117,
-   "_handshake_ms": 253
+   "_tcp_ms": 1204,
+   "_handshake_ms": 528
   },
   {
    "type": "shadowsocks",
-   "tag": "荷兰03",
-   "server": "178.83.185.156",
-   "server_port": 8080,
-   "method": "chacha20-ietf-poly1305",
-   "password": "oZIoA69Q8yhcQV8ka3Pa3A",
-   "_source": "ermaozi",
-   "_region": "荷兰",
-   "_latency_ms": 260,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 79,
-   "_tcp_ms": 126,
-   "_handshake_ms": 260
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "荷兰04",
+   "tag": "荷兰07",
    "server": "193.29.139.198",
    "server_port": 8080,
    "method": "chacha20-ietf-poly1305",
    "password": "k1dBOmOB4oqi7Ump37a1bQ",
    "_source": "ermaozi",
    "_region": "荷兰",
-   "_latency_ms": 265,
+   "_latency_ms": 287,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 79,
-   "_tcp_ms": 126,
-   "_handshake_ms": 265
-  },
-  {
-   "type": "vless",
-   "tag": "德国01",
-   "server": "45.135.235.1",
-   "server_port": 443,
-   "uuid": "61bbdd12-1ae7-42ad-9d76-b243c31e8516",
-   "tls": {
-    "enabled": true,
-    "server_name": "permskiykray.click",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    }
-   },
-   "transport": {
-    "type": "ws",
-    "path": "/",
-    "headers": {
-     "Host": "permskiykray.click"
-    }
-   },
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 473,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 79,
-   "_tcp_ms": 12,
-   "_handshake_ms": 473
+   "_tcp_ms": 133,
+   "_handshake_ms": 287
   },
   {
    "type": "shadowsocks",
-   "tag": "荷兰05",
-   "server": "82.38.31.162",
-   "server_port": 443,
+   "tag": "法国03",
+   "server": "54.36.209.221",
+   "server_port": 22,
    "method": "chacha20-ietf-poly1305",
-   "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+   "password": "rvwD6ST56X0IqCVxinkkz7",
    "_source": "ermaozi",
-   "_region": "荷兰",
-   "_latency_ms": 272,
+   "_region": "法国",
+   "_latency_ms": 277,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 79,
-   "_tcp_ms": 124,
-   "_handshake_ms": 272
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "荷兰06",
-   "server": "82.38.31.181",
-   "server_port": 8080,
-   "method": "chacha20-ietf-poly1305",
-   "password": "k1dBOmOB4oqi7Ump37a1bQ",
-   "_source": "ermaozi",
-   "_region": "荷兰",
-   "_latency_ms": 268,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 79,
-   "_tcp_ms": 126,
-   "_handshake_ms": 268
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "荷兰07",
-   "server": "82.38.31.201",
-   "server_port": 8080,
-   "method": "chacha20-ietf-poly1305",
-   "password": "k1dBOmOB4oqi7Ump37a1bQ",
-   "_source": "ermaozi",
-   "_region": "荷兰",
-   "_latency_ms": 268,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 79,
-   "_tcp_ms": 124,
-   "_handshake_ms": 268
+   "_tcp_ms": 127,
+   "_handshake_ms": 277
   },
   {
    "type": "shadowsocks",
    "tag": "荷兰08",
-   "server": "82.38.31.46",
+   "server": "82.38.31.178",
    "server_port": 8080,
    "method": "chacha20-ietf-poly1305",
-   "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
    "_source": "ermaozi",
    "_region": "荷兰",
-   "_latency_ms": 270,
+   "_latency_ms": 283,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 79,
-   "_tcp_ms": 128,
-   "_handshake_ms": 270
+   "_tcp_ms": 134,
+   "_handshake_ms": 283
   },
   {
-   "tag": "日本12",
-   "server": "163.8.44.17",
+   "tag": "日本13",
+   "server": "82.47.148.17",
    "server_port": 1270,
    "type": "vmess",
    "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
@@ -1286,135 +1419,196 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 299,
+   "_latency_ms": 269,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 78,
-   "_tcp_ms": 146,
-   "_handshake_ms": 299
-  },
-  {
-   "tag": "日本13",
-   "server": "163.8.44.8",
-   "server_port": 1270,
-   "type": "vmess",
-   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-   "security": "auto",
-   "alter_id": 0,
-   "tls": {
-    "enabled": true,
-    "server_name": "xmfhlpy.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    }
-   },
-   "_source": "leidahub",
-   "_region": "日本",
-   "_latency_ms": 300,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 78,
-   "_tcp_ms": 151,
-   "_handshake_ms": 300
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国02",
-   "server": "34.254.180.71",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "N1nfdDhh6qR5gkgv/z+AB0rU2t3zkKDM2vSWQ2kK4aU=",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 243,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 78,
-   "_tcp_ms": 117,
-   "_handshake_ms": 243
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国03",
-   "server": "47.245.170.249",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
-   "_source": "peasoft",
-   "_region": "德国",
-   "_latency_ms": 252,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 78,
-   "_tcp_ms": 120,
-   "_handshake_ms": 252
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国04",
-   "server": "47.245.174.186",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
-   "_source": "peasoft",
-   "_region": "德国",
-   "_latency_ms": 254,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 78,
-   "_tcp_ms": 118,
-   "_handshake_ms": 254
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国05",
-   "server": "47.87.179.3",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=",
-   "_source": "peasoft",
-   "_region": "德国",
-   "_latency_ms": 255,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 78,
-   "_tcp_ms": 116,
-   "_handshake_ms": 255
+   "_score": 79,
+   "_tcp_ms": 129,
+   "_handshake_ms": 269
   },
   {
    "type": "vless",
-   "tag": "英国02",
+   "tag": "英国04",
    "server": "57.129.131.200",
    "server_port": 4443,
    "uuid": "d300b913-0df9-47f9-a3eb-fec6bb879872",
    "_source": "ermaozi",
    "_region": "英国",
-   "_latency_ms": 232,
+   "_latency_ms": 255,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 78,
-   "_tcp_ms": 111,
-   "_handshake_ms": 232
+   "_tcp_ms": 118,
+   "_handshake_ms": 255
   },
   {
    "type": "shadowsocks",
-   "tag": "意大利02",
+   "tag": "英国05",
+   "server": "66.163.117.245",
+   "server_port": 443,
+   "method": "chacha20-ietf-poly1305",
+   "password": "n87cM0Lv7Y3T",
+   "_source": "ermaozi",
+   "_region": "英国",
+   "_latency_ms": 291,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 78,
+   "_tcp_ms": 122,
+   "_handshake_ms": 291
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "荷兰09",
+   "server": "82.38.31.162",
+   "server_port": 443,
+   "method": "chacha20-ietf-poly1305",
+   "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+   "_source": "ermaozi",
+   "_region": "荷兰",
+   "_latency_ms": 307,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 78,
+   "_tcp_ms": 134,
+   "_handshake_ms": 307
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "荷兰10",
+   "server": "82.38.31.181",
+   "server_port": 8080,
+   "method": "chacha20-ietf-poly1305",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "_source": "ermaozi",
+   "_region": "荷兰",
+   "_latency_ms": 302,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 78,
+   "_tcp_ms": 127,
+   "_handshake_ms": 302
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "荷兰11",
+   "server": "82.38.31.203",
+   "server_port": 8080,
+   "method": "chacha20-ietf-poly1305",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "_source": "ermaozi",
+   "_region": "荷兰",
+   "_latency_ms": 288,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 78,
+   "_tcp_ms": 127,
+   "_handshake_ms": 288
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "荷兰12",
+   "server": "82.38.31.46",
+   "server_port": 8080,
+   "method": "chacha20-ietf-poly1305",
+   "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+   "_source": "ermaozi",
+   "_region": "荷兰",
+   "_latency_ms": 292,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 78,
+   "_tcp_ms": 134,
+   "_handshake_ms": 292
+  },
+  {
+   "type": "vless",
+   "tag": "新加坡03",
+   "server": "138.2.102.168",
+   "server_port": 45119,
+   "uuid": "61d839a8-2bc8-4739-a737-585d8fa38350",
+   "transport": {
+    "type": "ws",
+    "path": "/",
+    "headers": {
+     "Host": "138.2.102.168"
+    }
+   },
+   "_source": "ermaozi",
+   "_region": "新加坡",
+   "_latency_ms": 390,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 77,
+   "_tcp_ms": 188,
+   "_handshake_ms": 390
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "荷兰13",
+   "server": "178.83.185.156",
+   "server_port": 8080,
+   "method": "chacha20-ietf-poly1305",
+   "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+   "_source": "ermaozi",
+   "_region": "荷兰",
+   "_latency_ms": 323,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 77,
+   "_tcp_ms": 133,
+   "_handshake_ms": 323
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "芬兰02",
+   "server": "213.176.92.148",
+   "server_port": 40647,
+   "method": "aes-256-gcm",
+   "password": "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=",
+   "_source": "ermaozi",
+   "_region": "芬兰",
+   "_latency_ms": 307,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 77,
+   "_tcp_ms": 137,
+   "_handshake_ms": 307
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "加拿大02",
+   "server": "51.222.12.127",
+   "server_port": 445,
+   "method": "aes-256-gcm",
+   "password": "zDNVedRFPQexG9v",
+   "_source": "ermaozi",
+   "_region": "加拿大",
+   "_latency_ms": 327,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 77,
+   "_tcp_ms": 44,
+   "_handshake_ms": 327
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "意大利01",
    "server": "57.131.27.21",
    "server_port": 8388,
    "method": "aes-256-gcm",
    "password": "itzvpn@321",
    "_source": "ermaozi",
    "_region": "意大利",
-   "_latency_ms": 270,
+   "_latency_ms": 294,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 78,
-   "_tcp_ms": 130,
-   "_handshake_ms": 270
+   "_score": 77,
+   "_tcp_ms": 139,
+   "_handshake_ms": 294
   },
   {
-   "tag": "德国06",
+   "tag": "德国04",
    "server": "a-3f5364904830.cuivert.ir",
    "server_port": 443,
    "type": "shadowsocks",
@@ -1422,80 +1616,16 @@
    "password": "gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo",
    "_source": "ripaojiedian",
    "_region": "德国",
-   "_latency_ms": 254,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 78,
-   "_tcp_ms": 822,
-   "_handshake_ms": 254
-  },
-  {
-   "tag": "新加坡05",
-   "server": "129.150.59.74",
-   "server_port": 14384,
-   "type": "shadowsocks",
-   "method": "2022-blake3-aes-256-gcm",
-   "password": "sUR6Ny8Y6PSvHhl/DUxconwxg6VZyFdsdfaVCvEatJo=:7bTEhHgpErKiRjE1ega+H6pcpJsNLFB0CjQseujAHrA=",
-   "_source": "leidahub",
-   "_region": "新加坡",
-   "_latency_ms": 456,
+   "_latency_ms": 274,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 77,
-   "_tcp_ms": 208,
-   "_handshake_ms": 456
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "芬兰01",
-   "server": "213.176.92.148",
-   "server_port": 40647,
-   "method": "aes-256-gcm",
-   "password": "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=",
-   "_source": "ermaozi",
-   "_region": "芬兰",
-   "_latency_ms": 289,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 77,
-   "_tcp_ms": 138,
-   "_handshake_ms": 289
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国07",
-   "server": "3.252.250.91",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "baBXuW0Z8T38K2Hk7a8LV5kVNX2Shpgqo5mUFJ3bFa4=",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 262,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 77,
-   "_tcp_ms": 128,
-   "_handshake_ms": 262
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国08",
-   "server": "43.114.144.5",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 256,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 77,
-   "_tcp_ms": 115,
-   "_handshake_ms": 256
+   "_tcp_ms": 1202,
+   "_handshake_ms": 274
   },
   {
    "type": "vless",
-   "tag": "法国05",
+   "tag": "法国04",
    "server": "ov-france1.09vpn.com",
    "server_port": 80,
    "uuid": "25f86cb1-2140-4085-abcb-c3a0ea7a4be0",
@@ -1508,34 +1638,12 @@
    },
    "_source": "ermaozi",
    "_region": "法国",
-   "_latency_ms": 257,
+   "_latency_ms": 264,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 77,
-   "_tcp_ms": 164,
-   "_handshake_ms": 257
-  },
-  {
-   "type": "vless",
-   "tag": "新加坡06",
-   "server": "129.150.32.12",
-   "server_port": 20499,
-   "uuid": "6e1af121-e1a6-4970-8c03-541c89b02d95",
-   "transport": {
-    "type": "ws",
-    "path": "/",
-    "headers": {
-     "Host": "129.150.32.12"
-    }
-   },
-   "_source": "peasoft",
-   "_region": "新加坡",
-   "_latency_ms": 423,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 76,
-   "_tcp_ms": 200,
-   "_handshake_ms": 423
+   "_tcp_ms": 181,
+   "_handshake_ms": 264
   },
   {
    "tag": "日本14",
@@ -1551,15 +1659,36 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 370,
+   "_latency_ms": 373,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 76,
-   "_tcp_ms": 133,
-   "_handshake_ms": 370
+   "_tcp_ms": 136,
+   "_handshake_ms": 373
   },
   {
    "tag": "日本15",
+   "server": "136.176.200.17",
+   "server_port": 1270,
+   "type": "vmess",
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "security": "auto",
+   "alter_id": 0,
+   "tls": {
+    "enabled": true,
+    "server_name": "xmfhlpy.com"
+   },
+   "_source": "leidahub",
+   "_region": "日本",
+   "_latency_ms": 369,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 76,
+   "_tcp_ms": 130,
+   "_handshake_ms": 369
+  },
+  {
+   "tag": "日本16",
    "server": "136.176.200.6",
    "server_port": 11371,
    "type": "vmess",
@@ -1572,132 +1701,12 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 368,
+   "_latency_ms": 377,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 76,
-   "_tcp_ms": 135,
-   "_handshake_ms": 368
-  },
-  {
-   "type": "vless",
-   "tag": "新加坡07",
-   "server": "138.2.102.168",
-   "server_port": 45119,
-   "uuid": "61d839a8-2bc8-4739-a737-585d8fa38350",
-   "transport": {
-    "type": "ws",
-    "path": "/",
-    "headers": {
-     "Host": "138.2.102.168"
-    }
-   },
-   "_source": "ermaozi",
-   "_region": "新加坡",
-   "_latency_ms": 417,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 76,
-   "_tcp_ms": 203,
-   "_handshake_ms": 417
-  },
-  {
-   "tag": "日本16",
-   "server": "188.114.98.0",
-   "server_port": 443,
-   "type": "vless",
-   "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
-   "packet_encoding": "xudp",
-   "tls": {
-    "enabled": true,
-    "server_name": "jp3.yohototo.top",
-    "alpn": [
-     "http/1.1"
-    ],
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    }
-   },
-   "transport": {
-    "type": "ws",
-    "path": "/tyxyws",
-    "headers": {
-     "Host": "jp3.yohototo.top"
-    }
-   },
-   "_source": "leidahub",
-   "_region": "日本",
-   "_latency_ms": 759,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 76,
-   "_tcp_ms": 11,
-   "_handshake_ms": 759
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "日本17",
-   "server": "47.74.18.249",
-   "server_port": 5555,
-   "method": "aes-256-gcm",
-   "password": "123456",
-   "_source": "ermaozi",
-   "_region": "日本",
-   "_latency_ms": 486,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 76,
-   "_tcp_ms": 127,
-   "_handshake_ms": 486
-  },
-  {
-   "tag": "日本18",
-   "server": "47.74.27.11",
-   "server_port": 5555,
-   "type": "shadowsocks",
-   "method": "aes-256-gcm",
-   "password": "123456",
-   "_source": "leidahub",
-   "_region": "日本",
-   "_latency_ms": 480,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 76,
-   "_tcp_ms": 129,
-   "_handshake_ms": 480
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国09",
-   "server": "47.87.178.216",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 317,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 76,
-   "_tcp_ms": 116,
-   "_handshake_ms": 317
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "日本19",
-   "server": "8.209.221.90",
-   "server_port": 5555,
-   "method": "aes-256-gcm",
-   "password": "123456",
-   "_source": "ermaozi",
-   "_region": "日本",
-   "_latency_ms": 492,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 76,
-   "_tcp_ms": 126,
-   "_handshake_ms": 492
+   "_tcp_ms": 130,
+   "_handshake_ms": 377
   },
   {
    "type": "vless",
@@ -1719,15 +1728,32 @@
    },
    "_source": "ermaozi",
    "_region": "瑞典",
-   "_latency_ms": 620,
+   "_latency_ms": 602,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 75,
-   "_tcp_ms": 132,
-   "_handshake_ms": 620
+   "_score": 76,
+   "_tcp_ms": 142,
+   "_handshake_ms": 602
   },
   {
-   "tag": "日本20",
+   "tag": "美国10",
+   "server": "84.17.41.2",
+   "server_port": 18000,
+   "type": "vmess",
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "security": "auto",
+   "alter_id": 0,
+   "_source": "leidahub",
+   "_region": "美国",
+   "_latency_ms": 117,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 76,
+   "_tcp_ms": 48,
+   "_handshake_ms": 117
+  },
+  {
+   "tag": "日本17",
    "server": "161.33.20.255",
    "server_port": 8880,
    "type": "vmess",
@@ -1743,77 +1769,12 @@
    },
    "_source": "leidahub",
    "_region": "日本",
-   "_latency_ms": 271,
+   "_latency_ms": 263,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 75,
-   "_tcp_ms": 135,
-   "_handshake_ms": 271
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国10",
-   "server": "43.114.183.175",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 349,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 75,
-   "_tcp_ms": 120,
-   "_handshake_ms": 349
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "英国03",
-   "server": "66.163.117.245",
-   "server_port": 443,
-   "method": "chacha20-ietf-poly1305",
-   "password": "n87cM0Lv7Y3T",
-   "_source": "ermaozi",
-   "_region": "英国",
-   "_latency_ms": 387,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 75,
-   "_tcp_ms": 118,
-   "_handshake_ms": 387
-  },
-  {
-   "type": "vless",
-   "tag": "俄罗斯01",
-   "server": "cdn.playremote.stream",
-   "server_port": 443,
-   "uuid": "00000000-0000-0001-0000-000000000000",
-   "tls": {
-    "enabled": true,
-    "server_name": "cdn.playremote.stream",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "alpn": [
-     "http/1.1"
-    ]
-   },
-   "transport": {
-    "type": "ws",
-    "path": "/session-ws",
-    "headers": {
-     "Host": "cdn.playremote.stream"
-    }
-   },
-   "_source": "ermaozi",
-   "_region": "俄罗斯",
-   "_latency_ms": 632,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 75,
-   "_tcp_ms": 143,
-   "_handshake_ms": 632
+   "_tcp_ms": 124,
+   "_handshake_ms": 263
   },
   {
    "type": "shadowsocks",
@@ -1824,95 +1785,31 @@
    "password": "qItG8SueYQcP",
    "_source": "ermaozi",
    "_region": "西班牙",
-   "_latency_ms": 383,
+   "_latency_ms": 421,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 74,
-   "_tcp_ms": 146,
-   "_handshake_ms": 383
+   "_score": 73,
+   "_tcp_ms": 147,
+   "_handshake_ms": 421
   },
   {
    "type": "shadowsocks",
-   "tag": "未知04",
+   "tag": "未知03",
    "server": "130.49.189.158",
    "server_port": 43558,
    "method": "chacha20-ietf-poly1305",
    "password": "LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=",
    "_source": "ermaozi",
    "_region": "未知",
-   "_latency_ms": 316,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 74,
-   "_tcp_ms": 150,
-   "_handshake_ms": 316
-  },
-  {
-   "tag": "美国10",
-   "server": "84.17.41.2",
-   "server_port": 18000,
-   "type": "vmess",
-   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
-   "security": "auto",
-   "alter_id": 0,
-   "_source": "leidahub",
-   "_region": "美国",
-   "_latency_ms": 163,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 74,
-   "_tcp_ms": 116,
-   "_handshake_ms": 163
-  },
-  {
-   "tag": "台湾01",
-   "server": "104.192.82.52",
-   "server_port": 443,
-   "type": "vless",
-   "uuid": "f7a7f0a5-b321-4572-9e76-12d733d294fc",
-   "tls": {
-    "enabled": true,
-    "server_name": "www.apple.com",
-    "insecure": true,
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "reality": {
-     "enabled": true,
-     "public_key": "k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M",
-     "short_id": "664f6c2dcbea3b3d"
-    }
-   },
-   "flow": "xtls-rprx-vision",
-   "_source": "ripaojiedian",
-   "_region": "台湾",
-   "_latency_ms": 859,
+   "_latency_ms": 337,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 73,
-   "_tcp_ms": 177,
-   "_handshake_ms": 859
+   "_tcp_ms": 158,
+   "_handshake_ms": 337
   },
   {
-   "tag": "新加坡08",
-   "server": "149.88.23.202",
-   "server_port": 18000,
-   "type": "vmess",
-   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
-   "security": "auto",
-   "alter_id": 0,
-   "_source": "leidahub",
-   "_region": "新加坡",
-   "_latency_ms": 401,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 71,
-   "_tcp_ms": 195,
-   "_handshake_ms": 401
-  },
-  {
-   "tag": "新加坡09",
+   "tag": "新加坡04",
    "server": "149.88.23.207",
    "server_port": 18000,
    "type": "vmess",
@@ -1921,87 +1818,259 @@
    "alter_id": 0,
    "_source": "leidahub",
    "_region": "新加坡",
-   "_latency_ms": 397,
+   "_latency_ms": 374,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 72,
+   "_tcp_ms": 182,
+   "_handshake_ms": 374
+  },
+  {
+   "tag": "新加坡05",
+   "server": "149.88.23.202",
+   "server_port": 18000,
+   "type": "vmess",
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "security": "auto",
+   "alter_id": 0,
+   "_source": "leidahub",
+   "_region": "新加坡",
+   "_latency_ms": 386,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
    "_score": 71,
-   "_tcp_ms": 191,
-   "_handshake_ms": 397
-  },
-  {
-   "type": "vless",
-   "tag": "未知05",
-   "server": "arubcheck2.footballfantasyforum.com",
-   "server_port": 8443,
-   "uuid": "01446051-b2fc-4f3d-a85c-7c211e6d5da9",
-   "tls": {
-    "enabled": true,
-    "server_name": "arubcheck2.footballfantasyforum.com",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "alpn": [
-     "h2",
-     "http/1.1"
-    ]
-   },
-   "_source": "ermaozi",
-   "_region": "未知",
-   "_latency_ms": 684,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 70,
-   "_tcp_ms": 176,
-   "_handshake_ms": 684
+   "_tcp_ms": 181,
+   "_handshake_ms": 386
   },
   {
    "type": "shadowsocks",
-   "tag": "未知06",
+   "tag": "德国05",
+   "server": "47.87.181.176",
+   "server_port": 443,
+   "method": "2022-blake3-chacha20-poly1305",
+   "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=",
+   "_source": "ermaozi",
+   "_region": "德国",
+   "_latency_ms": 500,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 70,
+   "_tcp_ms": 130,
+   "_handshake_ms": 500
+  },
+  {
+   "type": "vless",
+   "tag": "越南01",
+   "server": "150.95.109.109",
+   "server_port": 2086,
+   "uuid": "b83faafc-cbb7-4655-99d4-2c4c39a49d1b",
+   "_source": "ermaozi",
+   "_region": "越南",
+   "_latency_ms": 525,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 68,
+   "_tcp_ms": 217,
+   "_handshake_ms": 525
+  },
+  {
+   "type": "vless",
+   "tag": "泰国01",
+   "server": "aisplay.ais.co.th",
+   "server_port": 80,
+   "uuid": "1c5c61e1-af38-4424-a445-fe0f607de15c",
+   "transport": {
+    "type": "ws",
+    "path": "/put",
+    "headers": {
+     "Host": "ds6fb3q8fg3nh.cloudfront.net"
+    }
+   },
+   "_source": "ermaozi",
+   "_region": "泰国",
+   "_latency_ms": 532,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 68,
+   "_tcp_ms": 555,
+   "_handshake_ms": 532
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "未知04",
    "server": "102.37.156.224",
    "server_port": 443,
    "method": "chacha20-ietf-poly1305",
    "password": "aduB9HGxQHjA2SBMRjkHX6",
    "_source": "ermaozi",
    "_region": "未知",
-   "_latency_ms": 485,
+   "_latency_ms": 524,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 68,
-   "_tcp_ms": 241,
-   "_handshake_ms": 485
+   "_score": 67,
+   "_tcp_ms": 255,
+   "_handshake_ms": 524
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "未知05",
+   "server": "152.53.1.57",
+   "server_port": 8388,
+   "method": "chacha20-ietf-poly1305",
+   "password": "AdawffFMHymlasRb0VOP3HFf7sTG5sJx",
+   "_source": "ermaozi",
+   "_region": "未知",
+   "_latency_ms": 569,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 66,
+   "_tcp_ms": 149,
+   "_handshake_ms": 569
   },
   {
    "type": "vless",
-   "tag": "美国11",
-   "server": "104.17.74.134",
+   "tag": "意大利02",
+   "server": "bl2-mwscloud.msemse.ru",
    "server_port": 443,
-   "uuid": "d812bb31-0b21-4fb8-8c61-4034f6f42a74",
+   "uuid": "06285b43-b428-4512-9e49-715154406d4a",
    "tls": {
     "enabled": true,
-    "server_name": "s2.subs.ccwu.cc"
-   },
-   "transport": {
-    "type": "ws",
-    "path": "/fp=chrome",
-    "headers": {
-     "Host": "s2.subs.ccwu.cc"
+    "server_name": "bl2-mwscloud.msemse.ru",
+    "utls": {
+     "enabled": true,
+     "fingerprint": "firefox"
     },
-    "max_early_data": 2048,
-    "early_data_header_name": "Sec-WebSocket-Protocol"
+    "reality": {
+     "enabled": true,
+     "public_key": "0HXcSRZOjOMH10dPQu6G3ur1BGE3eOrCBeldf3LIym4",
+     "short_id": "165392389d994467"
+    }
    },
+   "flow": "xtls-rprx-vision",
    "_source": "ermaozi",
-   "_region": "美国",
-   "_latency_ms": 875,
+   "_region": "意大利",
+   "_latency_ms": 2803,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 68,
-   "_tcp_ms": 8,
-   "_handshake_ms": 875
+   "_score": 65,
+   "_tcp_ms": 289,
+   "_handshake_ms": 2803
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "日本18",
+   "server": "47.74.18.249",
+   "server_port": 5555,
+   "method": "aes-256-gcm",
+   "password": "123456",
+   "_source": "ermaozi",
+   "_region": "日本",
+   "_latency_ms": 1451,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 60,
+   "_tcp_ms": 120,
+   "_handshake_ms": 1451
+  },
+  {
+   "tag": "日本19",
+   "server": "47.74.27.11",
+   "server_port": 5555,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "123456",
+   "_source": "leidahub",
+   "_region": "日本",
+   "_latency_ms": 1107,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 60,
+   "_tcp_ms": 120,
+   "_handshake_ms": 1107
+  },
+  {
+   "tag": "日本20",
+   "server": "8.209.196.11",
+   "server_port": 5555,
+   "type": "shadowsocks",
+   "method": "aes-256-gcm",
+   "password": "123456",
+   "_source": "leidahub",
+   "_region": "日本",
+   "_latency_ms": 1754,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 60,
+   "_tcp_ms": 120,
+   "_handshake_ms": 1754
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "德国06",
+   "server": "185.184.128.1",
+   "server_port": 22,
+   "method": "chacha20-ietf-poly1305",
+   "password": "YxcLKKJQXxQYojaF",
+   "_source": "ermaozi",
+   "_region": "德国",
+   "_latency_ms": 1708,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 54,
+   "_tcp_ms": 171,
+   "_handshake_ms": 1708
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "德国07",
+   "server": "47.87.179.3",
+   "server_port": 443,
+   "method": "2022-blake3-chacha20-poly1305",
+   "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=",
+   "_source": "ermaozi",
+   "_region": "德国",
+   "_latency_ms": 3913,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 54,
+   "_tcp_ms": 126,
+   "_handshake_ms": 3913
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "德国08",
+   "server": "47.87.184.48",
+   "server_port": 443,
+   "method": "2022-blake3-chacha20-poly1305",
+   "password": "qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=",
+   "_source": "ermaozi",
+   "_region": "德国",
+   "_latency_ms": 1399,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 54,
+   "_tcp_ms": 127,
+   "_handshake_ms": 1399
+  },
+  {
+   "type": "shadowsocks",
+   "tag": "德国09",
+   "server": "8.211.49.41",
+   "server_port": 443,
+   "method": "2022-blake3-chacha20-poly1305",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "_source": "ermaozi",
+   "_region": "德国",
+   "_latency_ms": 1242,
+   "_tls_ok": true,
+   "_probe": "sing-box-delay",
+   "_score": 54,
+   "_tcp_ms": 130,
+   "_handshake_ms": 1242
   },
   {
    "type": "vless",
-   "tag": "未知07",
+   "tag": "未知06",
    "server": "84.235.244.108",
    "server_port": 22573,
    "uuid": "39947382-3212-41c9-bc3a-589574ac8b23",
@@ -2014,274 +2083,12 @@
    },
    "_source": "ermaozi",
    "_region": "未知",
-   "_latency_ms": 424,
+   "_latency_ms": 2495,
    "_tls_ok": true,
    "_probe": "sing-box-delay",
-   "_score": 68,
-   "_tcp_ms": 198,
-   "_handshake_ms": 424
-  },
-  {
-   "type": "vless",
-   "tag": "越南01",
-   "server": "150.95.109.109",
-   "server_port": 2086,
-   "uuid": "b83faafc-cbb7-4655-99d4-2c4c39a49d1b",
-   "_source": "ermaozi",
-   "_region": "越南",
-   "_latency_ms": 559,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 67,
-   "_tcp_ms": 256,
-   "_handshake_ms": 559
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国11",
-   "server": "8.209.96.89",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 622,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 66,
-   "_tcp_ms": 117,
-   "_handshake_ms": 622
-  },
-  {
-   "type": "vless",
-   "tag": "芬兰02",
-   "server": "s.vnexjet.ir",
-   "server_port": 9443,
-   "uuid": "VnexVpn",
-   "tls": {
-    "enabled": true,
-    "server_name": "s.vnexjet.ir",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    }
-   },
-   "_source": "ermaozi",
-   "_region": "芬兰",
-   "_latency_ms": 914,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 66,
-   "_tcp_ms": 275,
-   "_handshake_ms": 914
-  },
-  {
-   "type": "vmess",
-   "tag": "香港12",
-   "server": "47.86.198.75",
-   "server_port": 80,
-   "uuid": "f0d3987f-84f5-417d-95ad-2a2f3df2a00c",
-   "security": "auto",
-   "alter_id": 0,
-   "transport": {
-    "type": "ws",
-    "path": "/spn.html",
-    "headers": {
-     "Host": "realname.chinatelecomhk.com"
-    }
-   },
-   "_source": "ermaozi",
-   "_region": "香港",
-   "_latency_ms": 609,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 64,
-   "_tcp_ms": 174,
-   "_handshake_ms": 609
-  },
-  {
-   "type": "vless",
-   "tag": "德国12",
-   "server": "1565446e5c.xorvia.ir",
-   "server_port": 443,
-   "uuid": "da0aefed-1166-472e-b855-8f3ff16729ca",
-   "tls": {
-    "enabled": true,
-    "server_name": "static.65.198.233.167.clients.your-server.de",
-    "utls": {
-     "enabled": true,
-     "fingerprint": "chrome"
-    },
-    "alpn": [
-     "h2",
-     "http/1.1"
-    ]
-   },
-   "flow": "xtls-rprx-vision",
-   "_source": "peasoft",
-   "_region": "德国",
-   "_latency_ms": 2370,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 62,
-   "_tcp_ms": 348,
-   "_handshake_ms": 2370
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "未知08",
-   "server": "152.53.1.57",
-   "server_port": 8388,
-   "method": "chacha20-ietf-poly1305",
-   "password": "AdawffFMHymlasRb0VOP3HFf7sTG5sJx",
-   "_source": "ermaozi",
-   "_region": "未知",
-   "_latency_ms": 705,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 61,
-   "_tcp_ms": 131,
-   "_handshake_ms": 705
-  },
-  {
-   "tag": "马来西亚01",
-   "server": "47.250.84.25",
-   "server_port": 443,
-   "type": "trojan",
-   "password": "5931134d1cde66bf83a54acdfebe7ab2",
-   "tls": {
-    "enabled": true,
-    "server_name": "47.250.84.25",
-    "insecure": true
-   },
-   "_source": "leidahub",
-   "_region": "马来西亚",
-   "_latency_ms": 1021,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 61,
-   "_tcp_ms": 198,
-   "_handshake_ms": 1021
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "荷兰09",
-   "server": "156.67.120.205",
-   "server_port": 51628,
-   "method": "chacha20-ietf-poly1305",
-   "password": "29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF",
-   "_source": "ermaozi",
-   "_region": "荷兰",
-   "_latency_ms": 3785,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 56,
-   "_tcp_ms": 116,
-   "_handshake_ms": 3785
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "加拿大04",
-   "server": "51.222.12.127",
-   "server_port": 445,
-   "method": "aes-256-gcm",
-   "password": "zDNVedRFPQexG9v",
-   "_source": "ermaozi",
-   "_region": "加拿大",
-   "_latency_ms": 1033,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 56,
-   "_tcp_ms": 45,
-   "_handshake_ms": 1033
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "加拿大05",
-   "server": "51.79.85.185",
-   "server_port": 8118,
-   "method": "aes-256-gcm",
-   "password": "cdBIDV42DCwnfIN",
-   "_source": "ermaozi",
-   "_region": "加拿大",
-   "_latency_ms": 2700,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 56,
-   "_tcp_ms": 50,
-   "_handshake_ms": 2700
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国13",
-   "server": "172.238.113.152",
-   "server_port": 443,
-   "method": "chacha20-ietf-poly1305",
-   "password": "yb8c8s5gpblyhia7",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 2434,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 54,
-   "_tcp_ms": 118,
-   "_handshake_ms": 2434
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国14",
-   "server": "185.184.128.1",
-   "server_port": 22,
-   "method": "chacha20-ietf-poly1305",
-   "password": "YxcLKKJQXxQYojaF",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 2945,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 54,
-   "_tcp_ms": 149,
-   "_handshake_ms": 2945
-  },
-  {
-   "type": "shadowsocks",
-   "tag": "德国15",
-   "server": "8.211.48.66",
-   "server_port": 443,
-   "method": "2022-blake3-chacha20-poly1305",
-   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
-   "_source": "ermaozi",
-   "_region": "德国",
-   "_latency_ms": 1473,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 54,
-   "_tcp_ms": 121,
-   "_handshake_ms": 1473
-  },
-  {
-   "type": "vmess",
-   "tag": "日本21",
-   "server": "8.211.163.140",
-   "server_port": 80,
-   "uuid": "f0d3987f-84f5-417d-95ad-2a2f3df2a00c",
-   "security": "auto",
-   "alter_id": 0,
-   "transport": {
-    "type": "ws",
-    "path": "/spn.html",
-    "headers": {
-     "Host": "realname.chinatelecomhk.com"
-    }
-   },
-   "_source": "ermaozi",
-   "_region": "日本",
-   "_latency_ms": 1765,
-   "_tls_ok": true,
-   "_probe": "sing-box-delay",
-   "_score": 52,
-   "_tcp_ms": 127,
-   "_handshake_ms": 1765
+   "_score": 50,
+   "_tcp_ms": 200,
+   "_handshake_ms": 2495
   }
  ]
 }
