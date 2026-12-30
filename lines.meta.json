@@ -1,74 +1,72 @@
 {
  "version": 1,
- "updated_at": 1798574477,
- "updated_at_iso": "2026-12-29T20:01:17Z",
- "count": 101,
+ "updated_at": 1798612451,
+ "updated_at_iso": "2026-12-30T06:34:11Z",
+ "count": 114,
  "verified": "github-actions-sing-box-delay",
  "sources": {
   "leidahub": {
    "fetched": 500,
-   "kept": 481
+   "kept": 480
   },
   "ripaojiedian": {
-   "fetched": 29,
-   "kept": 23
+   "fetched": 18,
+   "kept": 8
   },
   "ermaozi": {
-   "fetched": 661,
-   "kept": 428
+   "fetched": 631,
+   "kept": 393
   },
   "free-nodes": {
    "fetched": 61,
    "kept": 52
   },
   "peasoft": {
-   "fetched": 555,
-   "kept": 346
+   "fetched": 604,
+   "kept": 375
   }
  },
- "deduped": 950,
- "tcp_alive": 793,
- "handshake_candidates": 331,
- "handshake_verified_tcp": 71,
- "handshake_verified_udp": 40,
- "tls_failed": 10,
- "tcp_dead": 45,
- "selected_tcp": 71,
+ "deduped": 955,
+ "tcp_alive": 806,
+ "handshake_candidates": 354,
+ "handshake_verified_tcp": 84,
+ "handshake_verified_udp": 44,
+ "tls_failed": 9,
+ "tcp_dead": 39,
+ "selected_tcp": 84,
  "selected_udp": 30,
  "regions": {
-  "日本": 24,
-  "荷兰": 12,
-  "美国": 10,
-  "新加坡": 10,
-  "德国": 7,
-  "未知": 6,
-  "香港": 6,
-  "韩国": 5,
-  "波兰": 3,
-  "瑞典": 2,
-  "法国": 2,
-  "马来西亚": 2,
-  "英国": 2,
-  "西班牙": 2,
-  "加拿大": 2,
-  "巴西": 1,
-  "瑞士": 1,
-  "意大利": 1,
-  "芬兰": 1,
-  "泰国": 1,
-  "越南": 1
+  "日本": 21,
+  "德国": 15,
+  "香港": 12,
+  "美国": 11,
+  "荷兰": 9,
+  "新加坡": 9,
+  "未知": 8,
+  "加拿大": 5,
+  "法国": 5,
+  "韩国": 4,
+  "瑞典": 3,
+  "英国": 3,
+  "意大利": 2,
+  "芬兰": 2,
+  "俄罗斯": 1,
+  "西班牙": 1,
+  "台湾": 1,
+  "越南": 1,
+  "马来西亚": 1
  },
  "protocols": {
-  "shadowsocks": 35,
+  "shadowsocks": 46,
   "hysteria2": 30,
-  "vless": 23,
+  "vless": 26,
   "vmess": 10,
-  "trojan": 3
+  "trojan": 2
  },
  "latency_ms": {
-  "min": 72,
-  "median": 319,
-  "max": 4608
+  "min": 85,
+  "median": 364,
+  "max": 3785
  },
- "sha256": "6b8487910e6a23af55fee360154c60545b90b1e2fa91623ce9348b01e1022e67"
+ "sha256": "396de15ba219c82709ce2526fcc2c895d9b8ce386d92c73793068f127e9b1400"
 }
